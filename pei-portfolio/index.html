@@ -1380,6 +1380,53 @@
     .svc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
     @media (max-width: 1000px) { .svc-grid { grid-template-columns: 1fr; } }
     .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+    /* ── LAYOUT REFRESH: work first, tighter rhythm, photo in hero ── */
+    #hero { min-height: min(100vh, 900px); display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 4rem; align-items: center; padding: 7rem 3rem 4rem; }
+    .hero-copy, .hero-photo { position: relative; }
+    .hero-photo { width: 100%; max-width: 440px; justify-self: end; }
+    .hero-photo .photo-frame img { height: auto; aspect-ratio: 10 / 11; }
+    .hero-bottom { margin-top: 1.75rem; flex-direction: column; align-items: flex-start; gap: 2rem; }
+    .hero-role { margin-top: 1.25rem; }
+    #work-samples, #about, #work, #skills, #contact { padding: 6rem 3rem; }
+    #about { grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 4rem; }
+    #skills { background: var(--bg); }
+    #work { background: var(--surface); }
+    .stats-grid { margin-top: 0; }
+    .samples-header, .skills-header, .prod-header { margin-bottom: 2.5rem; }
+    .case-study + .case-study { margin-top: 3.5rem !important; padding-top: 3.5rem !important; }
+    .notes-block { margin-top: 3.5rem; padding-top: 3.5rem; }
+    .more-samples { margin-top: 2.5rem; }
+    .case-study { align-items: start; }
+    /* the experience blocks were padded twice: once by the section, once by themselves */
+    .tl-rail-wrap { border-radius: 8px; background: var(--bg); padding: 2rem 0 1.5rem; }
+    .tl-rail-wrap .section-label { padding: 0 2rem !important; margin-bottom: 0; }
+    .tl-rail-scroll { padding-top: 40px; padding-bottom: 20px; }
+    .prod-section { padding: 4rem 0 0; background: none; }
+    .prev-section { padding: 1rem 0 0; background: none; }
+    .prev-card { padding: 2.25rem; border-radius: 8px; border: 1px solid var(--border); }
+    .prev-grid { gap: 16px; }
+    .svc-card { background: var(--bg); }
+    .ai-tools-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    /* card toggle is a real button now */
+    .prod-expand-hint { top: .9rem; right: .9rem; width: 44px; height: 44px; background: none; font: 400 1.4rem/1 'Outfit', sans-serif; color: var(--accent); cursor: pointer; }
+    .svc-top { min-height: 0; }
+    .svc-card.open .prod-expand-hint { transform: rotate(45deg); }
+    .svc-detail { visibility: hidden; transition: max-height .55s cubic-bezier(.4,0,.2,1), visibility 0s .55s; }
+    .svc-card.open .svc-detail { visibility: visible; transition: max-height .55s cubic-bezier(.4,0,.2,1), visibility 0s; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    @media (max-width: 900px) {
+      #hero { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; min-height: 0; padding: 6.5rem 1.5rem 3.5rem; }
+      .hero-photo { max-width: 440px; justify-self: start; }
+      .hero-photo .photo-frame img { max-height: none; }
+      .hero-bottom { width: 100%; gap: 1.5rem; }
+      #work-samples, #about, #work, #skills, #contact { padding: 4rem 1.5rem; }
+      #about { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+      .prod-section { padding: 3rem 0 0; }
+      .prev-section { padding: 12px 0 0; }
+      .prev-card { padding: 1.75rem 1.5rem; }
+      .prev-grid { gap: 12px; }
+      .ai-tools-grid { grid-template-columns: minmax(0, 1fr); }
+    }
   </style>
 </head>
 <body>
@@ -1389,27 +1436,27 @@
 <nav aria-label="Main navigation">
   <a href="#" class="nav-logo">Pei<span>sing</span></a>
   <ul class="nav-links" id="navLinks">
-    <li><a href="#about" class="nav-link-item">About</a></li>
-    <li><a href="#skills" class="nav-link-item">Skills</a></li>
-    <li><a href="#work" class="nav-link-item">Experience</a></li>
     <li><a href="#work-samples" class="nav-link-item">Work</a></li>
+    <li><a href="#about" class="nav-link-item">About</a></li>
+    <li><a href="#work" class="nav-link-item">Experience</a></li>
+    <li><a href="#skills" class="nav-link-item">Skills</a></li>
     <li><a href="#contact" class="nav-link-item">Contact</a></li>
   </ul>
   <div class="nav-right">
-    <button class="nav-badge" id="otw-badge" aria-label="Toggle availability status" title="Click to toggle status">&#10022; <span id="otw-text">Open to conversations</span></button>
+    <span class="nav-badge">&#10022; Open to conversations</span>
     <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
   </div>
 </nav>
 <!-- Mobile drawer -->
-<div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
-  <a href="#about" class="drawer-link">About</a>
-  <a href="#skills" class="drawer-link">Skills</a>
-  <a href="#work" class="drawer-link">Experience</a>
+<div class="mobile-drawer" id="mobileDrawer" inert>
   <a href="#work-samples" class="drawer-link">Selected Work</a>
+  <a href="#about" class="drawer-link">About</a>
+  <a href="#work" class="drawer-link">Experience</a>
+  <a href="#skills" class="drawer-link">Skills</a>
   <a href="#contact" class="drawer-link">Contact</a>
-  <span class="drawer-badge" id="otw-drawer">&#10022; <span id="otw-drawer-text">Open to conversations</span></span>
+  <span class="drawer-badge">&#10022; Open to conversations</span>
 </div>
 <div class="drawer-overlay" id="drawerOverlay"></div>
 
@@ -1418,17 +1465,27 @@
   <div class="hero-grid-bg"></div>
   <div class="hero-glow"></div>
   <div class="hero-bg-text">PEISING</div>
+  <div class="hero-copy">
   <p class="hero-eyebrow">&#10022; Product Manager &nbsp;&middot;&nbsp; Singapore &nbsp;&middot;&nbsp; Penang-born</p>
   <h1 class="hero-name"><span class="sr-only">Peising Chue, Product Manager in Singapore: </span><span aria-hidden="true">Pei<br><span class="accent">sing.</span></span></h1>
   <p class="hero-role">Business needs &nbsp;/&nbsp; Technology &nbsp;/&nbsp; Delivery</p>
   <div class="hero-bottom">
     <p class="hero-desc">I connect <strong>what the business needs</strong> with <strong>what the team can build.</strong> I&apos;m a hands-on Product Manager, most useful when requirements are unclear and several teams need to land the same thing.</p>
     <div class="hero-cta">
-      <a href="#work" class="btn-primary">See My Work &darr;</a>
+      <a href="#work-samples" class="btn-primary">See My Work &darr;</a>
       <a href="#contact" class="btn-outline">Say Hello</a>
     </div>
   </div>
-  <div class="scroll-hint"><span>Scroll</span><div class="scroll-line"></div></div>
+  </div>
+  <div class="hero-photo">
+    <div class="photo-frame">
+      <img src="/peising-chue.jpg" width="600" height="660" decoding="async" alt="Peising Chue, Product Manager based in Singapore" />
+    </div>
+    <div class="photo-caption">
+      <span class="photo-caption-name">Peising Chue</span>
+      <span class="photo-caption-tag">PM &middot; Singapore</span>
+    </div>
+  </div>
 </section>
 
 <div class="ticker" aria-hidden="true">
@@ -1457,387 +1514,6 @@
     <span class="ticker-item"><span class="ticker-dot"></span>Dive Certified</span>
   </div>
 </div>
-
-<section id="about" aria-label="About Peising">
-  <div class="about-left reveal">
-    <p class="section-label">&#10022; About Me</p>
-    <h2 class="section-title" style="margin-bottom:1.8rem;">The Person <br>Behind the Products</h2>
-    <p class="about-text">I grew up in Penang &mdash; Malaysia&apos;s food paradise, so yes, I&apos;m spoilt with good food. My first career was in tourism: more than five years at <strong>Amazing Borneo</strong> in Sabah, moving from sales to marketing to running projects.</p>
-    <p class="about-text">In 2022 I moved into tech and crossed the causeway to Singapore. Product management used the same muscles &mdash; understanding what people need, getting different teams on the same page, and <strong>following through until it works.</strong></p>
-    <p class="about-text">I&apos;m hands-on. I like clear specs, honest updates and fewer surprises, and I&apos;d rather flag a problem early than explain it late. <strong>Kindness is free</strong>, and it makes hard projects easier.</p>
-    <p class="about-text">Outside work I&apos;m usually underwater with a camera, hunting for good food somewhere new, or halfway through a crochet project. <strong>Diving is life.</strong></p>
-    <a href="#work" class="btn-primary" style="margin-top:1.5rem;display:inline-flex;">See Full Experience &rarr;</a>
-  </div>
-  <div class="about-right reveal d1">
-    <div class="photo-frame">
-      <img src="/peising-chue.jpg" width="600" height="660" decoding="async" alt="Peising Chue, Product Manager based in Singapore" />
-    </div>
-    <div class="photo-caption">
-      <span class="photo-caption-name">Peising Chue</span>
-      <span class="photo-caption-tag">PM &middot; Singapore</span>
-    </div>
-    <div class="stats-grid">
-      <div class="stat"><div class="stat-number" id="tenureYears">4</div><div class="stat-label">Years in product</div></div>
-      <div class="stat"><div class="stat-number">0&rarr;1</div><div class="stat-label">Loyalty platform built</div></div>
-      <div class="stat"><div class="stat-number">10</div><div class="stat-label">Years of work, tourism to tech</div></div>
-      <div class="stat"><div class="stat-number">&#x1F93F;</div><div class="stat-label">Diver. Always.</div></div>
-    </div>
-  </div>
-</section>
-
-<section id="skills" aria-label="Skills">
-  <div class="skills-header reveal">
-    <div><p class="section-label">&#10022; Skills</p><h2 class="section-title">What I Bring</h2></div>
-    <span class="skills-count">Grouped by how I use them</span>
-  </div>
-  <div class="skills-groups reveal d1">
-    <div class="skills-group">
-      <h3 class="skills-group-name">Product Management</h3>
-      <div class="skills-tags">
-        <span class="skill-tag hot">End-to-end Product Ownership</span>
-        <span class="skill-tag hot">0&rarr;1 Product Development</span>
-        <span class="skill-tag hot">Requirements &amp; Prioritisation</span>
-        <span class="skill-tag hot">Roadmap Planning</span>
-        <span class="skill-tag hot">UAT &amp; Launch</span>
-      </div>
-    </div>
-    <div class="skills-group">
-      <h3 class="skills-group-name">Platform &amp; Technical Understanding</h3>
-      <div class="skills-tags">
-        <span class="skill-tag">SaaS Platforms</span>
-        <span class="skill-tag">System &amp; API Integration</span>
-        <span class="skill-tag">POS, Ordering &amp; Payments</span>
-        <span class="skill-tag">Loyalty &amp; CRM</span>
-        <span class="skill-tag">Data Validation</span>
-      </div>
-    </div>
-    <div class="skills-group">
-      <h3 class="skills-group-name">Cross-functional Collaboration</h3>
-      <div class="skills-tags">
-        <span class="skill-tag">Engineering, Design &amp; QA</span>
-        <span class="skill-tag">Stakeholder Management</span>
-        <span class="skill-tag">Client Communication &amp; Training</span>
-        <span class="skill-tag">Cross-border Teams</span>
-        <span class="skill-tag">English, Mandarin &amp; Malay</span>
-      </div>
-    </div>
-    <div class="skills-group">
-      <h3 class="skills-group-name">Tools &amp; AI-assisted Workflow</h3>
-      <div class="skills-tags">
-        <span class="skill-tag">Claude &amp; ChatGPT</span>
-        <span class="skill-tag">Figma (wireframes)</span>
-        <span class="skill-tag">YouTrack &amp; Trello</span>
-        <span class="skill-tag">Google Analytics</span>
-      </div>
-    </div>
-  </div>
-  <!-- AI Tools subsection -->
-  <div class="ai-tools-block reveal" style="margin-top:3rem;">
-    <p class="section-label" style="margin-bottom:.6rem;">&#10022; AI in my workflow</p>
-    <p class="ai-intro">I use AI as a working assistant, not a replacement for judgement. I check everything it drafts.</p>
-    <div class="ai-tools-grid">
-      <div class="ai-tool-card">
-        <div class="ai-tool-icon">&#9670;</div>
-        <div class="ai-tool-name">Requirements &amp; PRDs</div>
-        <div class="ai-tool-desc">First drafts of PRDs and requirement docs from rough notes, which I then edit.</div>
-      </div>
-      <div class="ai-tool-card">
-        <div class="ai-tool-icon">&#9670;</div>
-        <div class="ai-tool-name">User stories</div>
-        <div class="ai-tool-desc">Turning agreed scope into user stories and acceptance criteria.</div>
-      </div>
-      <div class="ai-tool-card">
-        <div class="ai-tool-icon">&#9670;</div>
-        <div class="ai-tool-name">Workflow exploration</div>
-        <div class="ai-tool-desc">Sketching alternative flows quickly, so the team reacts to something concrete.</div>
-      </div>
-      <div class="ai-tool-card">
-        <div class="ai-tool-icon">&#9670;</div>
-        <div class="ai-tool-name">Test cases</div>
-        <div class="ai-tool-desc">Generating test scenarios from specs, then reviewing them by hand before UAT.</div>
-      </div>
-      <div class="ai-tool-card">
-        <div class="ai-tool-icon">&#9670;</div>
-        <div class="ai-tool-name">Feedback analysis</div>
-        <div class="ai-tool-desc">Grouping client requests and user feedback into themes I can prioritise.</div>
-      </div>
-      <div class="ai-tool-card">
-        <div class="ai-tool-icon">&#9670;</div>
-        <div class="ai-tool-name">Backlog &amp; status reporting</div>
-        <div class="ai-tool-desc">Tidying backlogs and drafting weekly status summaries.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="work" aria-label="Work experience">
-
-  <!-- ── HORIZONTAL TIMELINE RAIL ── -->
-  <div class="tl-pin" id="tlPin">
-  <div class="tl-rail-wrap reveal">
-    <p class="section-label" style="padding:0 3rem;">&#10022; Career Timeline</p>
-    <div class="tl-rail-scroll">
-      <div class="tl-rail">
-
-        <!-- LINE -->
-        <div class="rail-line"></div>
-
-        <!-- 2016 Amazing Borneo -->
-        <div class="rail-node" style="left:0%">
-          <div class="rail-dot"></div>
-          <div class="rail-card rail-card--left">
-            <span class="rail-year">2016</span>
-            <span class="rail-co">Amazing Borneo</span>
-            <span class="rail-loc">Sabah, MY</span>
-          </div>
-        </div>
-
-        <!-- 2019 PM at Amazing Borneo -->
-        <div class="rail-node" style="left:14%">
-          <div class="rail-dot rail-dot--amber"></div>
-          <div class="rail-card">
-            <span class="rail-year">2019</span>
-            <span class="rail-co">Project Manager</span>
-            <span class="rail-loc">Amazing Borneo</span>
-          </div>
-        </div>
-
-        <!-- Feb 2022 Process Greenery -->
-        <div class="rail-node" style="left:32%">
-          <div class="rail-dot"></div>
-          <div class="rail-card rail-card--left">
-            <span class="rail-year">Feb 2022</span>
-            <span class="rail-co">Process Greenery</span>
-            <span class="rail-loc">Malaysia (Remote)</span>
-          </div>
-        </div>
-
-        <!-- Sept 2022 move to SG -->
-        <div class="rail-node" style="left:46%">
-          <div class="rail-dot rail-dot--amber rail-dot--lg"></div>
-          <div class="rail-card">
-            <span class="rail-year">Sept 2022</span>
-            <span class="rail-co">&#x2708; Moved to SG</span>
-            <span class="rail-loc">Product Manager, SaaS</span>
-          </div>
-        </div>
-
-        <!-- 2023 Kiosk + payments -->
-        <div class="rail-node" style="left:60%">
-          <div class="rail-dot rail-dot--amber"></div>
-          <div class="rail-card rail-card--left">
-            <span class="rail-year">2023</span>
-            <span class="rail-co">Kiosk &amp; Payments</span>
-            <span class="rail-loc">First hardware launch</span>
-          </div>
-        </div>
-
-        <!-- 2024 CRM + QR -->
-        <div class="rail-node" style="left:74%">
-          <div class="rail-dot rail-dot--amber"></div>
-          <div class="rail-card">
-            <span class="rail-year">2024</span>
-            <span class="rail-co">Loyalty &amp; QR Ordering</span>
-            <span class="rail-loc">0&rarr;1 products</span>
-          </div>
-        </div>
-
-        <!-- 2025 Mobile + Ecom -->
-        <div class="rail-node" style="left:86%">
-          <div class="rail-dot rail-dot--amber"></div>
-          <div class="rail-card rail-card--left">
-            <span class="rail-year">2025</span>
-            <span class="rail-co">Mobile App &amp; E-commerce</span>
-            <span class="rail-loc">First consumer app launch</span>
-          </div>
-        </div>
-
-        <!-- 2026 now -->
-        <div class="rail-node" style="left:100%">
-          <div class="rail-dot rail-dot--amber rail-dot--lg rail-dot--pulse"></div>
-          <div class="rail-card">
-            <span class="rail-year">2026</span>
-            <span class="rail-co">Platform &amp; Payments</span>
-            <span class="rail-loc">&#10022; Now</span>
-          </div>
-        </div>
-
-      </div>
-    </div>
-    <p class="rail-hint">&#8592; scroll to explore &nbsp; &#8594;</p>
-  </div>
-  </div>
-
-  <!-- ── SERVICE BUCKETS ── -->
-  <div class="prod-section">
-    <div class="prod-header reveal">
-      <div><p class="section-label">&#10022; Experience</p><h2 class="section-title">Products I&apos;ve Worked On</h2></div>
-      <p class="prod-sub">Tap a card to see more</p>
-    </div>
-
-    <div class="svc-grid">
-
-      <div class="svc-card reveal" style="--i:0">
-        <div class="svc-card-inner">
-          <div class="svc-top">
-            <span class="svc-icon">&#9632;</span>
-            <span class="prod-expand-hint">+</span>
-          </div>
-          <h3 class="svc-name">Digital Platforms<br>&amp; Operations</h3>
-          <p class="svc-line">The systems restaurants and retailers run on every day &mdash; at the counter, at the table, at a kiosk and online.</p>
-          <div class="svc-products">
-            <span>POS</span>
-            <span>QR Ordering</span>
-            <span>Self-service Kiosk</span>
-            <span>E-commerce</span>
-            <span>Operational Tools</span>
-          </div>
-        </div>
-        <div class="svc-detail">
-          <div class="svc-detail-inner">
-            <div class="svc-product-item">
-              <div class="svc-product-name">What I worked on</div>
-              <p>Ordering and checkout that has to behave the same way across every channel, for outlets in more than one country.</p>
-            </div>
-            <div class="svc-product-item">
-              <div class="svc-product-name">My role</div>
-              <p>Requirements and specs, working through them with developers and QA, then UAT, rollout and client training.</p>
-            </div>
-            <div class="svc-product-item">
-              <div class="svc-product-name">My contribution</div>
-              <p>Took over several products mid-build &mdash; some with no documentation &mdash; and saw them through to launch, including a self-service kiosk rolled out in Singapore and Malaysia.</p>
-            </div>
-            <div class="svc-product-item">
-              <div class="svc-product-name">What I learned</div>
-              <p>The hardest part is rarely the feature. It&apos;s getting every channel to agree on the same rules.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="svc-card reveal" style="--i:1">
-        <div class="svc-card-inner">
-          <div class="svc-top">
-            <span class="svc-icon">&#9632;</span>
-            <span class="prod-expand-hint">+</span>
-          </div>
-          <h3 class="svc-name">Customer Experience<br>&amp; Engagement</h3>
-          <p class="svc-line">Helping merchants own their customer relationships &mdash; memberships, rewards and the apps customers use every day.</p>
-          <div class="svc-products">
-            <span>Loyalty</span>
-            <span>CRM</span>
-            <span>Membership</span>
-            <span>Customer-facing Apps</span>
-          </div>
-        </div>
-        <div class="svc-detail">
-          <div class="svc-detail-inner">
-            <div class="svc-product-item">
-              <div class="svc-product-name">What I worked on</div>
-              <p>Loyalty, memberships and promotions, and the customer-facing apps where people actually use them.</p>
-            </div>
-            <div class="svc-product-item">
-              <div class="svc-product-name">My role</div>
-              <p>Sole PM on a loyalty platform from first spec to launch; product owner for a client&apos;s consumer app.</p>
-            </div>
-            <div class="svc-product-item">
-              <div class="svc-product-name">My contribution</div>
-              <p>Built the loyalty platform from zero and kept improving it with live merchant feedback. Also saw a large client data migration through, from first import to final edge case.</p>
-            </div>
-            <div class="svc-product-item">
-              <div class="svc-product-name">What I learned</div>
-              <p>A migration is never just data. It&apos;s trust, and you earn it back through consistency, not perfection.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="svc-card reveal" style="--i:2">
-        <div class="svc-card-inner">
-          <div class="svc-top">
-            <span class="svc-icon">&#9632;</span>
-            <span class="prod-expand-hint">+</span>
-          </div>
-          <h3 class="svc-name">Payments<br>&amp; Integrations</h3>
-          <p class="svc-line">Keeping payments predictable across channels, and connecting third-party services without one-off builds.</p>
-          <div class="svc-products">
-            <span>Payment Platforms</span>
-            <span>Third-party Integrations</span>
-            <span>Cross-platform Coordination</span>
-            <span>Payment Workflows</span>
-          </div>
-        </div>
-        <div class="svc-detail">
-          <div class="svc-detail-inner">
-            <div class="svc-product-item">
-              <div class="svc-product-name">What I worked on</div>
-              <p>Payment experiences across ordering channels, e-wallet and payment-provider integrations, and partner integrations.</p>
-            </div>
-            <div class="svc-product-item">
-              <div class="svc-product-name">My role</div>
-              <p>Contributor rather than owner on the core payments product: requirements, prioritisation of new features, and integration testing.</p>
-            </div>
-            <div class="svc-product-item">
-              <div class="svc-product-name">My contribution</div>
-              <p>Built enough payments knowledge to prioritise features and test how payments connect to everything else.</p>
-            </div>
-            <div class="svc-product-item">
-              <div class="svc-product-name">What I learned</div>
-              <p>Payments touch every product, so a small change needs wide testing.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- ── BEFORE TECH / EDUCATION ── -->
-  <div class="prev-section reveal">
-    <div class="prev-grid">
-
-      <div class="prev-card">
-        <p class="section-label">&#10022; Before Tech</p>
-        <h3 class="prev-title">Amazing Borneo</h3>
-        <p class="prev-period">Sabah, Malaysia &nbsp;&middot;&nbsp; 2016&ndash;2022</p>
-        <p class="prev-desc">More than five years at one company, with more responsibility each time &mdash; from sales to marketing to managing projects end to end. I worked with guides, clients, corporate partners and senior management, often across cultures and rarely with a playbook. Understanding customers, communicating with stakeholders and keeping things moving: that started here.</p>
-        <div class="prev-roles">
-          <span>Sales</span>
-          <span>&rarr;</span>
-          <span>Marketing</span>
-          <span>&rarr;</span>
-          <span>Project Management</span>
-        </div>
-      </div>
-
-      <div class="prev-card">
-        <p class="section-label">&#10022; Education</p>
-        <h3 class="prev-title">BSc (Hons.) Biochemistry</h3>
-        <p class="prev-period">Universiti Tunku Abdul Rahman (UTAR) &nbsp;&middot;&nbsp; 2009&ndash;2013</p>
-        <p class="prev-desc">Biochemistry taught me to break a complex system into parts and test them one at a time. I still ask &ldquo;how does this actually work?&rdquo; about most things.</p>
-        <div class="prev-roles">
-          <span>UTAR</span>
-          <span>Biochemistry</span>
-          <span>Analytical Thinking</span>
-        </div>
-
-        <div class="cert-block">
-          <p class="section-label">&#10022; Certifications</p>
-          <a class="cert-item" href="https://www.coursera.org/account/accomplishments/specialization/ZOWX5Y8D2B4G" target="_blank" rel="noopener">
-            <div class="cert-name">IBM AI Product Manager Professional Certificate &rarr;</div>
-            <div class="cert-meta">IBM &nbsp;&middot;&nbsp; Oct 2026 &nbsp;<span class="cert-new">&#10022; New</span></div>
-          </a>
-          <a class="cert-item" href="https://www.coursera.org/account/accomplishments/records/EO1VAOSTDYD7" target="_blank" rel="noopener">
-            <div class="cert-name">Product Management: An Introduction &rarr;</div>
-            <div class="cert-meta">IBM &nbsp;&middot;&nbsp; Jun 2026</div>
-          </a>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-</section>
 
 <section id="work-samples" aria-label="Selected work">
   <div class="samples-header reveal">
@@ -2006,6 +1682,382 @@
 
 </section>
 
+<section id="about" aria-label="About Peising">
+  <div class="about-left reveal">
+    <p class="section-label">&#10022; About Me</p>
+    <h2 class="section-title" style="margin-bottom:1.8rem;">The Person <br>Behind the Products</h2>
+    <p class="about-text">I grew up in Penang &mdash; Malaysia&apos;s food paradise, so yes, I&apos;m spoilt with good food. My first career was in tourism: more than five years at <strong>Amazing Borneo</strong> in Sabah, moving from sales to marketing to running projects.</p>
+    <p class="about-text">In 2022 I moved into tech and crossed the causeway to Singapore. Product management used the same muscles &mdash; understanding what people need, getting different teams on the same page, and <strong>following through until it works.</strong></p>
+    <p class="about-text">I&apos;m hands-on. I like clear specs, honest updates and fewer surprises, and I&apos;d rather flag a problem early than explain it late. <strong>Kindness is free</strong>, and it makes hard projects easier.</p>
+    <p class="about-text">Outside work I&apos;m usually underwater with a camera, hunting for good food somewhere new, or halfway through a crochet project. <strong>Diving is life.</strong></p>
+    <a href="#work" class="btn-primary" style="margin-top:1.5rem;display:inline-flex;">See Full Experience &rarr;</a>
+  </div>
+  <div class="about-right reveal d1">
+    <div class="stats-grid">
+      <div class="stat"><div class="stat-number" id="tenureYears">4+</div><div class="stat-label">Years in product</div></div>
+      <div class="stat"><div class="stat-number">0&rarr;1</div><div class="stat-label">Loyalty platform built</div></div>
+      <div class="stat"><div class="stat-number">10</div><div class="stat-label">Years of work, tourism to tech</div></div>
+      <div class="stat"><div class="stat-number">&#x1F93F;</div><div class="stat-label">Diver. Always.</div></div>
+    </div>
+  </div>
+</section>
+
+
+<section id="work" aria-label="Work experience">
+
+  <!-- ── HORIZONTAL TIMELINE RAIL ── -->
+  <div class="tl-pin" id="tlPin">
+  <div class="tl-rail-wrap reveal">
+    <p class="section-label" style="padding:0 3rem;">&#10022; Career Timeline</p>
+    <div class="tl-rail-scroll">
+      <div class="tl-rail">
+
+        <!-- LINE -->
+        <div class="rail-line"></div>
+
+        <!-- 2016 Amazing Borneo -->
+        <div class="rail-node" style="left:0%">
+          <div class="rail-dot"></div>
+          <div class="rail-card rail-card--left">
+            <span class="rail-year">2016</span>
+            <span class="rail-co">Amazing Borneo</span>
+            <span class="rail-loc">Sabah, MY</span>
+          </div>
+        </div>
+
+        <!-- 2019 PM at Amazing Borneo -->
+        <div class="rail-node" style="left:14%">
+          <div class="rail-dot rail-dot--amber"></div>
+          <div class="rail-card">
+            <span class="rail-year">2019</span>
+            <span class="rail-co">Project Manager</span>
+            <span class="rail-loc">Amazing Borneo</span>
+          </div>
+        </div>
+
+        <!-- Feb 2022 Process Greenery -->
+        <div class="rail-node" style="left:32%">
+          <div class="rail-dot"></div>
+          <div class="rail-card rail-card--left">
+            <span class="rail-year">Feb 2022</span>
+            <span class="rail-co">Process Greenery</span>
+            <span class="rail-loc">Malaysia (Remote)</span>
+          </div>
+        </div>
+
+        <!-- Sept 2022 move to SG -->
+        <div class="rail-node" style="left:46%">
+          <div class="rail-dot rail-dot--amber rail-dot--lg"></div>
+          <div class="rail-card">
+            <span class="rail-year">Sept 2022</span>
+            <span class="rail-co">&#x2708; Moved to SG</span>
+            <span class="rail-loc">Product Manager, SaaS</span>
+          </div>
+        </div>
+
+        <!-- 2023 Kiosk + payments -->
+        <div class="rail-node" style="left:60%">
+          <div class="rail-dot rail-dot--amber"></div>
+          <div class="rail-card rail-card--left">
+            <span class="rail-year">2023</span>
+            <span class="rail-co">Kiosk &amp; Payments</span>
+            <span class="rail-loc">First hardware launch</span>
+          </div>
+        </div>
+
+        <!-- 2024 CRM + QR -->
+        <div class="rail-node" style="left:74%">
+          <div class="rail-dot rail-dot--amber"></div>
+          <div class="rail-card">
+            <span class="rail-year">2024</span>
+            <span class="rail-co">Loyalty &amp; QR Ordering</span>
+            <span class="rail-loc">0&rarr;1 products</span>
+          </div>
+        </div>
+
+        <!-- 2025 Mobile + Ecom -->
+        <div class="rail-node" style="left:86%">
+          <div class="rail-dot rail-dot--amber"></div>
+          <div class="rail-card rail-card--left">
+            <span class="rail-year">2025</span>
+            <span class="rail-co">Mobile App &amp; E-commerce</span>
+            <span class="rail-loc">First consumer app launch</span>
+          </div>
+        </div>
+
+        <!-- 2026 now -->
+        <div class="rail-node" style="left:100%">
+          <div class="rail-dot rail-dot--amber rail-dot--lg rail-dot--pulse"></div>
+          <div class="rail-card">
+            <span class="rail-year">2026</span>
+            <span class="rail-co">Platform &amp; Payments</span>
+            <span class="rail-loc">&#10022; Now</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <p class="rail-hint">&#8592; scroll to explore &nbsp; &#8594;</p>
+  </div>
+  </div>
+
+  <!-- ── SERVICE BUCKETS ── -->
+  <div class="prod-section">
+    <div class="prod-header reveal">
+      <div><p class="section-label">&#10022; Experience</p><h2 class="section-title">Products I&apos;ve Worked On</h2></div>
+      <p class="prod-sub">Tap a card to see more</p>
+    </div>
+
+    <div class="svc-grid">
+
+      <div class="svc-card reveal" style="--i:0">
+        <div class="svc-card-inner">
+          <div class="svc-top">
+            <span class="svc-icon">&#9632;</span>
+            <button type="button" class="prod-expand-hint" aria-expanded="false" aria-controls="svc-detail-1" aria-label="More about Digital Platforms &amp; Operations">+</button>
+          </div>
+          <h3 class="svc-name">Digital Platforms<br>&amp; Operations</h3>
+          <p class="svc-line">The systems restaurants and retailers run on every day &mdash; at the counter, at the table, at a kiosk and online.</p>
+          <div class="svc-products">
+            <span>POS</span>
+            <span>QR Ordering</span>
+            <span>Self-service Kiosk</span>
+            <span>E-commerce</span>
+            <span>Operational Tools</span>
+          </div>
+        </div>
+        <div class="svc-detail" id="svc-detail-1">
+          <div class="svc-detail-inner">
+            <div class="svc-product-item">
+              <div class="svc-product-name">What I worked on</div>
+              <p>Ordering and checkout that has to behave the same way across every channel, for outlets in more than one country.</p>
+            </div>
+            <div class="svc-product-item">
+              <div class="svc-product-name">My role</div>
+              <p>Requirements and specs, working through them with developers and QA, then UAT, rollout and client training.</p>
+            </div>
+            <div class="svc-product-item">
+              <div class="svc-product-name">My contribution</div>
+              <p>Took over several products mid-build &mdash; some with no documentation &mdash; and saw them through to launch, including a self-service kiosk rolled out in Singapore and Malaysia.</p>
+            </div>
+            <div class="svc-product-item">
+              <div class="svc-product-name">What I learned</div>
+              <p>The hardest part is rarely the feature. It&apos;s getting every channel to agree on the same rules.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="svc-card reveal" style="--i:1">
+        <div class="svc-card-inner">
+          <div class="svc-top">
+            <span class="svc-icon">&#9632;</span>
+            <button type="button" class="prod-expand-hint" aria-expanded="false" aria-controls="svc-detail-2" aria-label="More about Customer Experience &amp; Engagement">+</button>
+          </div>
+          <h3 class="svc-name">Customer Experience<br>&amp; Engagement</h3>
+          <p class="svc-line">Helping merchants own their customer relationships &mdash; memberships, rewards and the apps customers use every day.</p>
+          <div class="svc-products">
+            <span>Loyalty</span>
+            <span>CRM</span>
+            <span>Membership</span>
+            <span>Customer-facing Apps</span>
+          </div>
+        </div>
+        <div class="svc-detail" id="svc-detail-2">
+          <div class="svc-detail-inner">
+            <div class="svc-product-item">
+              <div class="svc-product-name">What I worked on</div>
+              <p>Loyalty, memberships and promotions, and the customer-facing apps where people actually use them.</p>
+            </div>
+            <div class="svc-product-item">
+              <div class="svc-product-name">My role</div>
+              <p>Sole PM on a loyalty platform from first spec to launch; product owner for a client&apos;s consumer app.</p>
+            </div>
+            <div class="svc-product-item">
+              <div class="svc-product-name">My contribution</div>
+              <p>Built the loyalty platform from zero and kept improving it with live merchant feedback. Also saw a large client data migration through, from first import to final edge case.</p>
+            </div>
+            <div class="svc-product-item">
+              <div class="svc-product-name">What I learned</div>
+              <p>A migration is never just data. It&apos;s trust, and you earn it back through consistency, not perfection.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="svc-card reveal" style="--i:2">
+        <div class="svc-card-inner">
+          <div class="svc-top">
+            <span class="svc-icon">&#9632;</span>
+            <button type="button" class="prod-expand-hint" aria-expanded="false" aria-controls="svc-detail-3" aria-label="More about Payments &amp; Integrations">+</button>
+          </div>
+          <h3 class="svc-name">Payments<br>&amp; Integrations</h3>
+          <p class="svc-line">Keeping payments predictable across channels, and connecting third-party services without one-off builds.</p>
+          <div class="svc-products">
+            <span>Payment Platforms</span>
+            <span>Third-party Integrations</span>
+            <span>Cross-platform Coordination</span>
+            <span>Payment Workflows</span>
+          </div>
+        </div>
+        <div class="svc-detail" id="svc-detail-3">
+          <div class="svc-detail-inner">
+            <div class="svc-product-item">
+              <div class="svc-product-name">What I worked on</div>
+              <p>Payment experiences across ordering channels, e-wallet and payment-provider integrations, and partner integrations.</p>
+            </div>
+            <div class="svc-product-item">
+              <div class="svc-product-name">My role</div>
+              <p>Contributor rather than owner on the core payments product: requirements, prioritisation of new features, and integration testing.</p>
+            </div>
+            <div class="svc-product-item">
+              <div class="svc-product-name">My contribution</div>
+              <p>Built enough payments knowledge to prioritise features and test how payments connect to everything else.</p>
+            </div>
+            <div class="svc-product-item">
+              <div class="svc-product-name">What I learned</div>
+              <p>Payments touch every product, so a small change needs wide testing.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── BEFORE TECH / EDUCATION ── -->
+  <div class="prev-section reveal">
+    <div class="prev-grid">
+
+      <div class="prev-card">
+        <p class="section-label">&#10022; Before Tech</p>
+        <h3 class="prev-title">Amazing Borneo</h3>
+        <p class="prev-period">Sabah, Malaysia &nbsp;&middot;&nbsp; 2016&ndash;2022</p>
+        <p class="prev-desc">More than five years at one company, with more responsibility each time &mdash; from sales to marketing to managing projects end to end. I worked with guides, clients, corporate partners and senior management, often across cultures and rarely with a playbook. Understanding customers, communicating with stakeholders and keeping things moving: that started here.</p>
+        <div class="prev-roles">
+          <span>Sales</span>
+          <span>&rarr;</span>
+          <span>Marketing</span>
+          <span>&rarr;</span>
+          <span>Project Management</span>
+        </div>
+      </div>
+
+      <div class="prev-card">
+        <p class="section-label">&#10022; Education</p>
+        <h3 class="prev-title">BSc (Hons.) Biochemistry</h3>
+        <p class="prev-period">Universiti Tunku Abdul Rahman (UTAR) &nbsp;&middot;&nbsp; 2009&ndash;2013</p>
+        <p class="prev-desc">Biochemistry taught me to break a complex system into parts and test them one at a time. I still ask &ldquo;how does this actually work?&rdquo; about most things.</p>
+        <div class="prev-roles">
+          <span>UTAR</span>
+          <span>Biochemistry</span>
+          <span>Analytical Thinking</span>
+        </div>
+
+        <div class="cert-block">
+          <p class="section-label">&#10022; Certifications</p>
+          <a class="cert-item" href="https://www.coursera.org/account/accomplishments/specialization/ZOWX5Y8D2B4G" target="_blank" rel="noopener">
+            <div class="cert-name">IBM AI Product Manager Professional Certificate &rarr;</div>
+            <div class="cert-meta">IBM &nbsp;&middot;&nbsp; Oct 2026 &nbsp;<span class="cert-new">&#10022; New</span></div>
+          </a>
+          <a class="cert-item" href="https://www.coursera.org/account/accomplishments/records/EO1VAOSTDYD7" target="_blank" rel="noopener">
+            <div class="cert-name">Product Management: An Introduction &rarr;</div>
+            <div class="cert-meta">IBM &nbsp;&middot;&nbsp; Jun 2026</div>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+
+<section id="skills" aria-label="Skills">
+  <div class="skills-header reveal">
+    <div><p class="section-label">&#10022; Skills</p><h2 class="section-title">What I Bring</h2></div>
+    <span class="skills-count">Grouped by how I use them</span>
+  </div>
+  <div class="skills-groups reveal d1">
+    <div class="skills-group">
+      <h3 class="skills-group-name">Product Management</h3>
+      <div class="skills-tags">
+        <span class="skill-tag hot">End-to-end Product Ownership</span>
+        <span class="skill-tag hot">0&rarr;1 Product Development</span>
+        <span class="skill-tag hot">Requirements &amp; Prioritisation</span>
+        <span class="skill-tag hot">Roadmap Planning</span>
+        <span class="skill-tag hot">UAT &amp; Launch</span>
+      </div>
+    </div>
+    <div class="skills-group">
+      <h3 class="skills-group-name">Platform &amp; Technical Understanding</h3>
+      <div class="skills-tags">
+        <span class="skill-tag">SaaS Platforms</span>
+        <span class="skill-tag">System &amp; API Integration</span>
+        <span class="skill-tag">POS, Ordering &amp; Payments</span>
+        <span class="skill-tag">Loyalty &amp; CRM</span>
+        <span class="skill-tag">Data Validation</span>
+      </div>
+    </div>
+    <div class="skills-group">
+      <h3 class="skills-group-name">Cross-functional Collaboration</h3>
+      <div class="skills-tags">
+        <span class="skill-tag">Engineering, Design &amp; QA</span>
+        <span class="skill-tag">Stakeholder Management</span>
+        <span class="skill-tag">Client Communication &amp; Training</span>
+        <span class="skill-tag">Cross-border Teams</span>
+        <span class="skill-tag">English, Mandarin &amp; Malay</span>
+      </div>
+    </div>
+    <div class="skills-group">
+      <h3 class="skills-group-name">Tools &amp; AI-assisted Workflow</h3>
+      <div class="skills-tags">
+        <span class="skill-tag">Claude &amp; ChatGPT</span>
+        <span class="skill-tag">Figma (wireframes)</span>
+        <span class="skill-tag">YouTrack &amp; Trello</span>
+        <span class="skill-tag">Google Analytics</span>
+      </div>
+    </div>
+  </div>
+  <!-- AI Tools subsection -->
+  <div class="ai-tools-block reveal" style="margin-top:3rem;">
+    <p class="section-label" style="margin-bottom:.6rem;">&#10022; AI in my workflow</p>
+    <p class="ai-intro">I use AI as a working assistant, not a replacement for judgement. I check everything it drafts.</p>
+    <div class="ai-tools-grid">
+      <div class="ai-tool-card">
+        <div class="ai-tool-icon">&#9670;</div>
+        <div class="ai-tool-name">Requirements &amp; PRDs</div>
+        <div class="ai-tool-desc">First drafts of PRDs and requirement docs from rough notes, which I then edit.</div>
+      </div>
+      <div class="ai-tool-card">
+        <div class="ai-tool-icon">&#9670;</div>
+        <div class="ai-tool-name">User stories</div>
+        <div class="ai-tool-desc">Turning agreed scope into user stories and acceptance criteria.</div>
+      </div>
+      <div class="ai-tool-card">
+        <div class="ai-tool-icon">&#9670;</div>
+        <div class="ai-tool-name">Workflow exploration</div>
+        <div class="ai-tool-desc">Sketching alternative flows quickly, so the team reacts to something concrete.</div>
+      </div>
+      <div class="ai-tool-card">
+        <div class="ai-tool-icon">&#9670;</div>
+        <div class="ai-tool-name">Test cases</div>
+        <div class="ai-tool-desc">Generating test scenarios from specs, then reviewing them by hand before UAT.</div>
+      </div>
+      <div class="ai-tool-card">
+        <div class="ai-tool-icon">&#9670;</div>
+        <div class="ai-tool-name">Feedback analysis</div>
+        <div class="ai-tool-desc">Grouping client requests and user feedback into themes I can prioritise.</div>
+      </div>
+      <div class="ai-tool-card">
+        <div class="ai-tool-icon">&#9670;</div>
+        <div class="ai-tool-name">Backlog &amp; status reporting</div>
+        <div class="ai-tool-desc">Tidying backlogs and drafting weekly status summaries.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="contact" aria-label="Contact">
   <div class="reveal">
     <p class="section-label">&#10022; Let&apos;s Connect</p>
@@ -2033,13 +2085,14 @@
     hamburger.classList.toggle('open', open);
     hamburger.setAttribute('aria-expanded', String(open));
     drawer.classList.toggle('open', open);
+    drawer.inert = !open;
     overlay.classList.toggle('open', open);
     document.body.style.overflow = open ? 'hidden' : '';
   }
   hamburger.addEventListener('click', () => toggleDrawer(!drawer.classList.contains('open')));
   overlay.addEventListener('click', () => toggleDrawer(false));
   document.querySelectorAll('.drawer-link').forEach(l => l.addEventListener('click', () => toggleDrawer(false)));
-  document.addEventListener('keydown', e => { if(e.key==='Escape') toggleDrawer(false); });
+  document.addEventListener('keydown', e => { if(e.key==='Escape' && drawer.classList.contains('open')) { toggleDrawer(false); hamburger.focus(); } });
 
   const cur = document.getElementById('cursor');
   const ring = document.getElementById('cursorRing');
@@ -2062,8 +2115,12 @@
     document.querySelectorAll(selector).forEach(card => {
       card.addEventListener('click', () => {
         const isOpen = card.classList.contains('open');
-        document.querySelectorAll(selector).forEach(c => c.classList.remove('open'));
-        if (!isOpen) card.classList.add('open');
+        document.querySelectorAll(selector).forEach(c => {
+          const open = c === card && !isOpen;
+          c.classList.toggle('open', open);
+          const btn = c.querySelector('button[aria-expanded]');
+          if (btn) btn.setAttribute('aria-expanded', String(open));
+        });
       });
     });
   }
@@ -2132,60 +2189,13 @@
     const start = new Date(2022, 8, 1); // Month is 0-indexed: 8 = September
     const now = new Date();
     const months = (now.getFullYear() - start.getFullYear()) * 12 + (now.getMonth() - start.getMonth());
-    const years = months / 12;
-
-    // Format nicely: show one decimal if not a round number, e.g. 3.5, 4.0 -> 4
-    let display;
-    if (years % 1 === 0) {
-      display = years.toFixed(0);
-    } else {
-      // Round to nearest 0.5
-      display = (Math.round(years * 2) / 2).toFixed(1).replace('.0', '');
-    }
+    // Whole years only, so it never rounds up: 4 years 3 months shows as 4+
+    const display = Math.floor(months / 12) + '+';
 
     const statEl = document.getElementById('tenureYears');
     const textEl = document.getElementById('tenureYearsText');
     if (statEl) statEl.textContent = display;
     if (textEl) textEl.textContent = display;
-  })();
-
-
-  // Open to Work toggle — persists via localStorage
-  (function() {
-    const STATES = {
-      open:    { text: 'Open to conversations',    cls: '',            icon: '&#10022;' },
-      cautious:{ text: 'Casually Looking', cls: '',           icon: '&#9900;'  },
-      closed:  { text: 'Not Looking',     cls: 'not-looking', icon: '&#9632;'  },
-    };
-    const ORDER = ['open', 'cautious', 'closed'];
-
-    function getState() {
-      return localStorage.getItem('otw-state') || 'open';
-    }
-    function applyState(state) {
-      const s = STATES[state];
-      const badge  = document.getElementById('otw-badge');
-      const text   = document.getElementById('otw-text');
-      const drawer = document.getElementById('otw-drawer');
-      const drawerText = document.getElementById('otw-drawer-text');
-      if (badge)  { badge.className = 'nav-badge ' + s.cls; }
-      if (text)   { text.innerHTML  = s.text; }
-      if (drawer) { drawer.className = 'drawer-badge ' + s.cls; }
-      if (drawerText) { drawerText.innerHTML = s.text; }
-    }
-    function cycleState() {
-      const cur  = getState();
-      const next = ORDER[(ORDER.indexOf(cur) + 1) % ORDER.length];
-      localStorage.setItem('otw-state', next);
-      applyState(next);
-    }
-
-    // Init on load
-    applyState(getState());
-
-    // Wire up click
-    const badge = document.getElementById('otw-badge');
-    if (badge) badge.addEventListener('click', cycleState);
   })();
 
 

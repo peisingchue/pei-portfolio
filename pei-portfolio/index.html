@@ -1427,6 +1427,66 @@
       .prev-grid { gap: 12px; }
       .ai-tools-grid { grid-template-columns: minmax(0, 1fr); }
     }
+    /* ── CASE STUDY DIAGRAMS ── */
+    .case-study + .case-study { border-top: 1px solid var(--border); }
+    .case-study--loop { grid-template-columns: minmax(0, 1fr); gap: 2.25rem; }
+    .case-study--loop .cs-steps { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.75rem 2.5rem; margin: 0; }
+    .case-study--loop .cs-steps > div { grid-column: span 2; }
+    .case-study--loop .cs-steps > div:nth-child(n+4) { grid-column: span 3; }
+    .cs-loop { display: grid; grid-template-columns: minmax(0, 1fr) 400px; align-items: center; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 2rem 1.5rem 2rem 2.5rem; }
+    .cs-line { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); height: 235px; background: linear-gradient(var(--accent), var(--accent)) 0 50% / 100% 2px no-repeat; }
+    .cs-line li { position: relative; height: 50%; padding: 0 1.5rem 1.6rem 0; display: flex; align-items: flex-end; font-size: 1.08rem; font-weight: 600; line-height: 1.4; }
+    .cs-line li:nth-child(2) { align-self: end; align-items: flex-start; padding: 1.6rem 1.5rem 0 0; }
+    .cs-line li::after { content: ''; position: absolute; left: 0; bottom: -7px; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); }
+    .cs-line li:nth-child(2)::after { bottom: auto; top: -7px; }
+    .cs-line b { display: block; font: 400 2.4rem/1 'Bebas Neue', sans-serif; letter-spacing: .02em; color: var(--accent); }
+    .cs-cycle { display: block; width: 100%; height: auto; }
+    .cs-cycle ellipse, .cs-cycle path { fill: none; stroke: var(--accent); stroke-width: 1.7; }
+    .cs-cycle .cs-arrow { stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+    .cs-cycle circle { fill: var(--accent); }
+    .cs-cycle text { fill: var(--text); font: 600 15px 'Outfit', sans-serif; text-anchor: middle; }
+    .cs-cycle .cs-when { fill: var(--body); font-weight: 400; }
+
+    .case-study--turn { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 4rem; }
+    .cs-turn { display: grid; gap: 2.75rem; align-self: stretch; align-content: space-between; }
+    .cs-stage { position: relative; }
+    .cs-stage-name { font-size: .95rem; font-weight: 600; color: var(--muted); margin-bottom: .8rem; }
+    .cs-stage ul { list-style: none; }
+    .cs-stage li { font-size: 1.05rem; line-height: 1.35; }
+    .cs-stage:not(:last-child)::after { content: ''; position: absolute; left: 1.4rem; bottom: -2.1rem; width: 11px; height: 11px; border: solid var(--accent); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+    .cs-before ul { display: flex; flex-wrap: wrap; gap: 1.7rem 1.4rem; }
+    .cs-before li { padding: .8rem 1rem; border: 1.5px dashed #6b6153; border-radius: 6px; color: var(--body); }
+    .cs-before li:nth-child(1) { transform: rotate(-4deg); }
+    .cs-before li:nth-child(2) { transform: translateY(4px) rotate(3deg); }
+    .cs-before li:nth-child(3) { transform: translateX(28px) rotate(-2deg); }
+    .cs-did ul { border: 1.5px solid var(--accent); border-radius: 8px; }
+    .cs-did li { padding: .9rem 1.2rem; }
+    .cs-did li + li { border-top: 1px solid #5c4520; }
+    .cs-after ul { background: var(--accent); border-radius: 8px; padding: .5rem 0; }
+    .cs-after li { padding: .55rem 1.2rem; color: #0f0d0a; font-weight: 600; }
+
+    @media (max-width: 1100px) {
+      .cs-loop { grid-template-columns: minmax(0, 1fr); padding: 2rem 1.5rem 1.5rem; }
+      .cs-line { height: auto; grid-template-columns: minmax(0, 1fr); background: linear-gradient(var(--accent), var(--accent)) 6px 8px / 2px 100% no-repeat; }
+      .cs-line li, .cs-line li:nth-child(2) { height: auto; align-self: auto; align-items: flex-start; padding: 0 0 1.75rem 2rem; }
+      .cs-line li::after, .cs-line li:nth-child(2)::after { top: 5px; bottom: auto; }
+      .cs-line .is-launch { padding-bottom: 5.6rem; }
+      .cs-cycle { width: 340px; max-width: calc(100% + 43px); margin: -5.35rem 0 0 -43px; overflow: visible; }
+      .cs-entry { display: none; }
+    }
+    @media (max-width: 900px) {
+      .case-study--loop .cs-steps { grid-template-columns: minmax(0, 1fr); gap: .9rem; }
+      .case-study--loop .cs-steps > div, .case-study--loop .cs-steps > div:nth-child(n+4) { grid-column: auto; }
+      .case-study--turn { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+      .cs-turn { gap: 3.75rem; }
+      .cs-stage:not(:last-child)::after { bottom: -2.2rem; }
+      .cs-before li:nth-child(3) { transform: rotate(-2deg); }
+    }
+    @media (max-width: 400px) {
+      /* keep the loop joined to the line as it scales down */
+      .cs-cycle { width: calc(100% + 43px); max-width: none; margin: calc((100% + 43px) * -.25) 0 0 calc((100% + 43px) * -.147 + 7px); }
+      .cs-before li { padding: .7rem .8rem; font-size: 1rem; }
+    }
   </style>
 </head>
 <body>
@@ -1523,71 +1583,43 @@
     </div>
   </div>
 
-  <!-- ── CASE STUDY 1: 0→1 loyalty platform ── -->
-  <div class="case-study reveal">
-    <div class="case-study-video">
-      <div class="video-wrapper" id="videoWrapper">
-        <svg class="illus-art" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-          <rect width="640" height="360" fill="#1a1612"/>
-          <g transform="translate(320 180)">
-            <circle r="150" fill="none" stroke="#3a3328" stroke-width="1.5"/>
-            <circle r="106" fill="none" stroke="#3a3328" stroke-width="1.5"/>
-            <circle r="62" fill="none" stroke="#f5a623" stroke-width="2" opacity=".6"/>
-            <circle r="30" fill="#f5a623"/>
-            <path d="M0 -14 L4.1 -4.6 L14 -4.3 L6.4 2.2 L8.7 12 L0 6.6 L-8.7 12 L-6.4 2.2 L-14 -4.3 L-4.1 -4.6 Z" fill="#0f0d0a"/>
-            <circle cx="106" cy="0" r="7" fill="#f5a623"/>
-            <circle cx="-75" cy="-75" r="6" fill="#f5a623" opacity=".7"/>
-            <circle cx="-30" cy="101" r="5" fill="#f5a623" opacity=".5"/>
-            <circle cx="106" cy="-106" r="0"/>
-            <circle cx="130" cy="75" r="6" fill="#f5a623" opacity=".6"/>
-            <circle cx="-150" cy="0" r="5" fill="#f5a623" opacity=".4"/>
-            <circle cx="44" cy="-44" r="5" fill="#f5a623" opacity=".8"/>
-          </g>
-          <g transform="translate(468 52) rotate(8)">
-            <path d="M0 0 H96 V18 a10 10 0 0 0 0 20 V56 H0 V38 a10 10 0 0 0 0 -20 Z" fill="#0f0d0a" stroke="#f5a623" stroke-width="2"/>
-            <line x1="62" y1="6" x2="62" y2="50" stroke="#f5a623" stroke-width="2" stroke-dasharray="3 5"/>
-            <rect x="12" y="20" width="38" height="7" rx="3.5" fill="#3a3328"/><rect x="12" y="32" width="26" height="7" rx="3.5" fill="#3a3328"/>
-          </g>
-          <g transform="translate(60 250) rotate(-10)">
-            <path d="M0 0 H96 V18 a10 10 0 0 0 0 20 V56 H0 V38 a10 10 0 0 0 0 -20 Z" fill="#0f0d0a" stroke="#3a3328" stroke-width="2"/>
-            <line x1="62" y1="6" x2="62" y2="50" stroke="#3a3328" stroke-width="2" stroke-dasharray="3 5"/>
-          </g>
-        </svg>
-      </div>
-    </div>
+  <!-- ── CASE STUDY 1: launch, then improve ── -->
+  <div class="case-study case-study--loop reveal">
     <div class="case-study-info">
       <span class="case-study-label">&#10022; Case Study &nbsp;&middot;&nbsp; 0&rarr;1 Product</span>
       <h3 class="case-study-title">Loyalty Platform, Built From Zero</h3>
       <p class="case-study-sub">Loyalty &amp; membership &nbsp;&middot;&nbsp; Live since Apr 2024</p>
-      <dl class="cs-steps">
+    </div>
+    <figure class="cs-loop">
+      <ol class="cs-line">
+        <li><span>What merchants and outlet staff need day to day</span></li>
+        <li><span>A first version that could launch</span></li>
+        <li class="is-launch"><span><b>April 2024</b>Launched</span></li>
+      </ol>
+      <svg class="cs-cycle" viewBox="0 0 340 200" role="img" aria-label="After launch, live merchant feedback led to small improvements, again and again through 2025">
+        <path class="cs-entry" d="M0 100 H50"/>
+        <ellipse cx="170" cy="100" rx="120" ry="52"/>
+        <path class="cs-arrow" d="M282 92 l8 11 l8 -11"/><path class="cs-arrow" d="M42 108 l8 -11 l8 11"/>
+        <circle cx="170" cy="48" r="7"/><circle cx="170" cy="152" r="7"/>
+        <text x="170" y="27">Live merchant feedback</text>
+        <text class="cs-when" x="170" y="106">Through 2025</text>
+        <text x="170" y="184">Small improvements</text>
+      </svg>
+    </figure>
+    <dl class="cs-steps">
         <div><dt>Context</dt><dd>Merchants wanted to own their customer relationships instead of renting them through third-party loyalty tools.</dd></div>
         <div><dt>Challenge</dt><dd>Build a loyalty product from nothing, tightly connected to the point-of-sale, with no product playbook to follow.</dd></div>
         <div><dt>My role</dt><dd>Sole PM, from first spec through launch and beyond.</dd></div>
         <div><dt>My approach</dt><dd>Started from what merchants and outlet staff need day to day, defined a first version that could launch, then improved it in small steps on live merchant feedback.</dd></div>
         <div><dt>Outcome</dt><dd>Launched in April 2024 and kept improving through 2025. The biggest lesson came after launch: support, migrations and edge cases are where trust is built.</dd></div>
       </dl>
-      <div class="case-study-highlights">
-        <div class="highlight-item">
-          <span class="highlight-icon">&#9670;</span>
-          <span>Built 0&rarr;1 as the only PM</span>
-        </div>
-        <div class="highlight-item">
-          <span class="highlight-icon">&#9670;</span>
-          <span>Integrated with point-of-sale</span>
-        </div>
-        <div class="highlight-item">
-          <span class="highlight-icon">&#9670;</span>
-          <span>Merchant-owned customer data</span>
-        </div>
-      </div>
-      <div class="case-study-tags">
+    <div class="case-study-tags">
         <span>CRM</span><span>Loyalty</span><span>Member Portal</span><span>Integration</span>
       </div>
-    </div>
   </div>
 
-  <!-- ── CASE STUDY 2: cross-functional consumer app ── -->
-  <div class="case-study case-study--reverse reveal" style="margin-top:4rem;padding-top:4rem;border-top:1px solid var(--border);">
+  <!-- ── CASE STUDY 2: before and after ── -->
+  <div class="case-study case-study--turn reveal">
     <div class="case-study-info">
       <span class="case-study-label">&#10022; Case Study &nbsp;&middot;&nbsp; Cross-functional</span>
       <h3 class="case-study-title">Consumer App for a Restaurant Group</h3>
@@ -1599,52 +1631,24 @@
         <div><dt>My approach</dt><dd>Turned scattered requests into structured documents and short presentations, so decisions actually got made. Mapped every flow to prototype detail before development, so most questions were answered up front.</dd></div>
         <div><dt>Outcome</dt><dd>The developer had almost no questions during the build, and the app shipped on both stores. Lesson: when nobody owns the decisions, writing them down is how you own them.</dd></div>
       </dl>
-      <div class="case-study-highlights">
-        <div class="highlight-item">
-          <span class="highlight-icon">&#9670;</span>
-          <span>End-to-end product ownership</span>
-        </div>
-        <div class="highlight-item">
-          <span class="highlight-icon">&#9670;</span>
-          <span>Multi-stakeholder management</span>
-        </div>
-        <div class="highlight-item">
-          <span class="highlight-icon">&#9670;</span>
-          <span>App Store &amp; Play Store release</span>
-        </div>
-      </div>
       <div class="case-study-tags">
         <span>Mobile App</span><span>iOS</span><span>Android</span><span>Stakeholder Management</span>
       </div>
     </div>
-    <div class="case-study-video">
-      <div class="video-wrapper" id="videoWrapper2">
-        <svg class="illus-art" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-          <rect width="640" height="360" fill="#1a1612"/>
-          <circle cx="470" cy="120" r="150" fill="#f5a623" opacity=".06"/>
-          <path d="M120 300 C 220 300, 230 120, 330 120 S 470 250, 560 90" fill="none" stroke="#f5a623" stroke-width="1.5" stroke-dasharray="4 8" opacity=".55"/>
-          <g transform="translate(190 52) rotate(-6)">
-            <rect width="132" height="256" rx="20" fill="#0f0d0a" stroke="#3a3328" stroke-width="2"/>
-            <rect x="14" y="22" width="104" height="58" rx="8" fill="#f5a623" opacity=".85"/>
-            <rect x="14" y="92" width="72" height="8" rx="4" fill="#3a3328"/>
-            <rect x="14" y="108" width="96" height="8" rx="4" fill="#3a3328"/>
-            <rect x="14" y="132" width="48" height="44" rx="8" fill="#3a3328"/>
-            <rect x="70" y="132" width="48" height="44" rx="8" fill="#3a3328"/>
-            <rect x="14" y="184" width="48" height="44" rx="8" fill="#3a3328"/>
-            <rect x="70" y="184" width="48" height="44" rx="8" fill="#f5a623" opacity=".35"/>
-          </g>
-          <g transform="translate(330 76) rotate(5)">
-            <rect width="132" height="256" rx="20" fill="#0f0d0a" stroke="#3a3328" stroke-width="2"/>
-            <circle cx="66" cy="70" r="30" fill="none" stroke="#f5a623" stroke-width="3"/>
-            <path d="M52 70 l10 10 l20 -22" fill="none" stroke="#f5a623" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-            <rect x="24" y="124" width="84" height="8" rx="4" fill="#3a3328"/>
-            <rect x="36" y="140" width="60" height="8" rx="4" fill="#3a3328"/>
-            <rect x="18" y="196" width="96" height="34" rx="17" fill="#f5a623"/>
-          </g>
-          <circle cx="120" cy="300" r="6" fill="#f5a623"/><circle cx="560" cy="90" r="6" fill="#f5a623"/>
-        </svg>
+    <figure class="cs-turn">
+      <div class="cs-stage cs-before">
+        <p class="cs-stage-name">Before</p>
+        <ul><li>Scattered requests</li><li>Several layers of stakeholders</li><li>No product owner on the client side</li></ul>
       </div>
-    </div>
+      <div class="cs-stage cs-did">
+        <p class="cs-stage-name">What I did</p>
+        <ul><li>Structured documents</li><li>Short presentations</li><li>Every flow mapped to prototype detail</li></ul>
+      </div>
+      <div class="cs-stage cs-after">
+        <p class="cs-stage-name">After</p>
+        <ul><li>Decisions made</li><li>Almost no developer questions</li><li>Shipped on the App Store and Play Store</li></ul>
+      </div>
+    </figure>
   </div>
 
   <!-- Product thinking in practice -->

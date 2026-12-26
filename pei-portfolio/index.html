@@ -143,12 +143,9 @@
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body { background: var(--bg); color: var(--text); font-family: 'Outfit', sans-serif; overflow-x: hidden; cursor: none; }
+    body { background: var(--bg); color: var(--text); font-family: 'Outfit', sans-serif; overflow-x: hidden; }
     body::after { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"); pointer-events: none; z-index: 200; opacity: 0.45; }
-    .cursor { position: fixed; width: 10px; height: 10px; background: var(--accent); border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); }
-    .cursor-ring { position: fixed; width: 36px; height: 36px; border: 1px solid rgba(245,166,35,0.35); border-radius: 50%; pointer-events: none; z-index: 9998; transform: translate(-50%,-50%); }
     @media (hover: none) and (pointer: coarse) {
-      .cursor, .cursor-ring { display: none !important; }
       body { cursor: auto !important; }
     }
 
@@ -825,144 +822,33 @@
     /* ══════════════════════════════════════════
        TIMELINE RAIL — definitive single block
        ══════════════════════════════════════════ */
-    .tl-rail-wrap {
-      background: var(--surface);
-      overflow: hidden;
-    }
-    .tl-rail-wrap .section-label {
-      display: block;
-      padding: 0 3rem;
-      margin-bottom: 2.5rem;
-    }
 
     /* Scroll container — key: generous horizontal padding
        so first node (left:0%) and last node (left:100%)
        cards are never clipped */
-    .tl-rail-scroll {
-      overflow-x: auto;
-      overflow-y: visible;
-      padding: 90px 160px 50px;
-      scrollbar-width: thin;
-      scrollbar-color: var(--accent) var(--border);
-      cursor: grab;
-      -webkit-overflow-scrolling: touch;
-    }
-    .tl-rail-scroll:active { cursor: grabbing; }
-    .tl-rail-scroll::-webkit-scrollbar { height: 3px; }
-    .tl-rail-scroll::-webkit-scrollbar-track { background: var(--border); }
-    .tl-rail-scroll::-webkit-scrollbar-thumb { background: var(--accent); }
 
     /* The track */
-    .tl-rail {
-      position: relative;
-      width: 1600px;
-      height: 200px; /* enough room for labels above + line + labels below */
-    }
 
     /* Amber horizontal line through middle */
-    .rail-line {
-      position: absolute;
-      top: 50%; left: 0; right: 0;
-      height: 1px;
-      background: linear-gradient(to right,
-        transparent, var(--accent) 3%,
-        var(--accent) 97%, transparent);
-      transform: translateY(-50%);
-    }
 
     /* Node anchor — centred on the line */
-    .rail-node {
-      position: absolute;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
 
     /* Dot */
-    .rail-dot {
-      width: 10px; height: 10px;
-      border-radius: 50%;
-      background: var(--border);
-      border: 1.5px solid var(--muted);
-      flex-shrink: 0;
-      position: relative;
-      z-index: 1;
-    }
-    .rail-dot--amber { background: var(--accent); border-color: var(--accent); }
-    .rail-dot--lg    { width: 16px; height: 16px; }
-    .rail-dot--pulse {
-      animation: railPulse 2.4s ease-in-out infinite;
-    }
     @keyframes railPulse {
       0%,100% { box-shadow: 0 0 0 4px rgba(245,166,35,.2), 0 0 0 9px rgba(245,166,35,.07); }
       50%      { box-shadow: 0 0 0 7px rgba(245,166,35,.28), 0 0 0 16px rgba(245,166,35,.1); }
     }
 
     /* Cards — default floats BELOW the dot (odd nodes) */
-    .rail-card {
-      position: absolute;
-      top: calc(100% + 14px); /* below dot */
-      left: 50%;
-      transform: translateX(-50%);
-      white-space: nowrap;
-      text-align: center;
-    }
     /* --left variant floats ABOVE the dot (even nodes, alternating) */
-    .rail-card--left {
-      top: auto;
-      bottom: calc(100% + 14px); /* above dot */
-    }
 
-    .rail-year {
-      display: block;
-      font-family: 'Space Mono', monospace;
-      font-size: .58rem;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: .25rem;
-    }
-    .rail-co {
-      display: block;
-      font-weight: 700;
-      font-size: .8rem;
-      color: var(--text);
-      margin-bottom: .15rem;
-    }
-    .rail-loc {
-      display: block;
-      font-family: 'Space Mono', monospace;
-      font-size: .52rem;
-      letter-spacing: .08em;
-      color: var(--muted);
-    }
 
-    .rail-hint {
-      text-align: center;
-      font-family: 'Space Mono', monospace;
-      font-size: .55rem;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-      color: var(--muted);
-      padding: 1rem 0 .5rem;
-    }
 
     /* ── Mobile timeline ── */
     @media (max-width: 900px) {
-      .tl-rail-wrap .section-label { padding: 0 1.5rem; }
-      .tl-rail-scroll {
-        /* Reduce horizontal padding on mobile but keep enough for first/last cards */
-        padding: 70px 100px 40px;
-      }
-      .tl-rail { width: 1300px; height: 180px; }
-      .rail-co  { font-size: .72rem; }
     }
 
     @media (max-width: 480px) {
-      .tl-rail-scroll { padding: 60px 80px 36px; }
-      .tl-rail { width: 1200px; height: 170px; }
     }
 
     /* ══════════════════════════
@@ -973,7 +859,6 @@
     #about   { padding: 8rem 3rem; }
     #skills  { padding: 8rem 3rem; }
     #work    { padding: 8rem 3rem; }
-    .tl-rail-wrap  { padding: 7rem 0 3rem; }
     .prod-section  { padding: 8rem 3rem; }
     .prev-section  { padding: 8rem 3rem; }
     #work-samples { padding: 8rem 3rem; }
@@ -984,7 +869,6 @@
       #about   { padding: 5rem 1.5rem; }
       #skills  { padding: 5rem 1.5rem; }
       #work    { padding: 5rem 1.5rem; }
-      .tl-rail-wrap  { padding: 4rem 0 2rem; }
       .prod-section  { padding: 5rem 1.5rem; }
       .prev-section  { padding: 5rem 1.5rem; }
       #work-samples { padding: 5rem 1.5rem; }
@@ -1242,7 +1126,6 @@
       --body: #cfc7bc;
     }
     body { cursor: auto; }
-    .cursor, .cursor-ring { display: none !important; }
     body::after { opacity: .2; }
 
     /* Body copy: larger, regular weight, ~11:1 contrast */
@@ -1264,12 +1147,11 @@
       letter-spacing: .02em; text-transform: none;
     }
     .tl-date, .prev-period, .cert-meta, .case-study-sub, .company-period, .ab-role-date,
-    .rail-year, .rail-loc, .rail-hint, .prod-year, .photo-caption-tag, .skills-count,
+    .prod-year, .photo-caption-tag, .skills-count,
     .prod-sub, .footer-copy, .footer-top, .more-samples-label, .stat-label {
       font-family: 'Outfit', sans-serif; font-size: .88rem; font-weight: 500;
       letter-spacing: .01em; text-transform: none;
     }
-    .rail-co { font-size: .95rem; }
     .stat-label { color: var(--muted); }
     .hero-role { color: var(--muted); }
 
@@ -1347,11 +1229,6 @@
     .illus-steps li { display: flex; flex-direction: column; gap: .3rem; min-width: 104px; padding: .9rem 1rem; border: 1px solid #3a3328; border-radius: 6px; background: var(--bg); font-weight: 600; font-size: .95rem; color: var(--text); }
     .illus-steps li b { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 1.4rem; color: var(--accent); line-height: 1; }
     @media (max-width: 480px) { .illus-steps li { min-width: 0; flex: 1 1 40%; } }
-    /* ── SCROLL-LINKED TIMELINE ── */
-    .tl-pin { position: relative; }
-    .tl-pin.is-pinned .tl-rail-wrap { position: sticky; top: var(--tl-top, 72px); }
-    .tl-pin.is-pinned .tl-rail-scroll { overflow-x: hidden; cursor: default; scrollbar-width: none; }
-    .tl-pin.is-pinned .tl-rail-scroll::-webkit-scrollbar { display: none; }
     .illus-art { display: block; width: 100%; height: 100%; }
     /* ── MORE PRODUCT WORK ── */
     .notes-block { margin-top: 5rem; padding-top: 4rem; border-top: 1px solid var(--border); }
@@ -1398,9 +1275,6 @@
     .more-samples { margin-top: 2.5rem; }
     .case-study { align-items: start; }
     /* the experience blocks were padded twice: once by the section, once by themselves */
-    .tl-rail-wrap { border-radius: 8px; background: var(--bg); padding: 2rem 0 1.5rem; }
-    .tl-rail-wrap .section-label { padding: 0 2rem !important; margin-bottom: 0; }
-    .tl-rail-scroll { padding-top: 40px; padding-bottom: 20px; }
     .prod-section { padding: 4rem 0 0; background: none; }
     .prev-section { padding: 1rem 0 0; background: none; }
     .prev-card { padding: 2.25rem; border-radius: 8px; border: 1px solid var(--border); }
@@ -1487,11 +1361,67 @@
       .cs-cycle { width: calc(100% + 43px); max-width: none; margin: calc((100% + 43px) * -.25) 0 0 calc((100% + 43px) * -.147 + 7px); }
       .cs-before li { padding: .7rem .8rem; font-size: 1rem; }
     }
+    /* ── CAREER TIMELINE: all on one screen ── */
+    .career { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 2rem 1rem 2.25rem 2rem; }
+    .career .section-label { margin-bottom: 1.75rem; }
+    .career-line { list-style: none; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); background: linear-gradient(var(--accent), var(--accent)) 0 7px / calc(87.5% + 8px) 2px no-repeat; }
+    .career-line li { position: relative; padding: 2rem .9rem 0 0; }
+    .career-line li::before { content: ''; position: absolute; left: 0; top: 3px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+    .career-line .is-key::before { top: 0; width: 16px; height: 16px; }
+    .career-line span { display: block; }
+    .career-year { font-size: .95rem; font-weight: 600; color: var(--accent); }
+    .career-co { font-size: 1rem; font-weight: 600; line-height: 1.3; margin: .2rem 0 .25rem; }
+    .career-co i { font-style: normal; white-space: nowrap; }
+    .career-loc { font-size: .9rem; line-height: 1.4; color: var(--muted); }
+    @media (max-width: 1100px) {
+      .career { padding: 1.5rem; }
+      .career-line { display: block; background: linear-gradient(var(--accent), var(--accent)) 7px 10px / 2px calc(100% - 75px) no-repeat; }
+      .career-line li { padding: 0 0 1.15rem 2.1rem; }
+      .career-line li:last-child { padding-bottom: 0; }
+      .career-line li::before { left: 3px; top: 7px; }
+      .career-line .is-key::before { left: 0; top: 4px; }
+    }
+
+    /* ── MOTION: one quick entrance, feedback only where something responds ── */
+    :root { --ease-out: cubic-bezier(.23, 1, .32, 1); --ease-drawer: cubic-bezier(.32, .72, 0, 1); }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    .hero-eyebrow { animation: fadeUp .4s var(--ease-out) forwards; }
+    .hero-name { animation: fadeUp .4s .04s var(--ease-out) forwards; }
+    .hero-role { animation: fadeUp .4s .08s var(--ease-out) forwards; }
+    .hero-bottom { animation: fadeUp .4s .12s var(--ease-out) forwards; }
+    .hero-bg-text { animation: none; }
+    .ticker-track { animation-duration: 60s; }
+    .reveal { transform: translateY(12px); transition: opacity .4s var(--ease-out), transform .4s var(--ease-out); }
+    .btn-primary, .btn-outline { transition: transform .16s var(--ease-out), filter .2s ease, border-color .2s ease, color .2s ease; }
+    .btn-primary:hover { transform: none; }
+    /* these are not clickable, so they do not react */
+    .skill-tag:hover, .ai-tool-card:hover, .prev-card:hover, .note-card:hover { transform: none; }
+    .note-card:hover, .ai-tool-card:hover, .prev-card:hover { border-color: var(--border); background: var(--card-rest, var(--bg)); }
+    .skill-tag.hot:hover { border-color: var(--accent2); color: var(--accent2); background: none; }
+    .skill-tag:not(.hot):hover { border-color: #3a3328; color: var(--text); background: none; }
+    .photo-frame img, .photo-frame:hover img { filter: none; transition: none; }
+    .contact-row { transition: color .2s ease; }
+    .contact-row:hover { padding-left: 0; }
+    .svc-card { transition: border-color .2s ease; }
+    .svc-card:hover { transform: none; background: var(--bg); }
+    .svc-card::before { display: none; }
+    .prod-expand-hint { transition: transform .2s var(--ease-out), border-color .2s ease; }
+    .svc-detail { display: grid; grid-template-rows: 0fr; max-height: none; transition: grid-template-rows .28s var(--ease-out), visibility 0s .28s; }
+    .svc-card.open .svc-detail { grid-template-rows: 1fr; max-height: none; transition: grid-template-rows .28s var(--ease-out), visibility 0s; }
+    .svc-detail-inner { min-height: 0; overflow: hidden; }
+    .svc-card:not(.open) .svc-detail-inner { padding-bottom: 0; border-top-width: 0; }
+    .mobile-drawer { right: 0; transform: translateX(100%); visibility: hidden; transition: transform .3s var(--ease-drawer), visibility 0s .3s; }
+    .mobile-drawer.open { transform: none; visibility: visible; transition: transform .3s var(--ease-drawer), visibility 0s; }
+    .drawer-overlay { transition: opacity .2s ease; }
+    .hamburger span { transition: transform .2s var(--ease-out), opacity .2s ease; }
+    .btn-primary:active, .btn-outline:active { transform: scale(.97); }
+    .hamburger:active, .prod-expand-hint:active { transform: scale(.94); }
+    .svc-card.open .prod-expand-hint:active { transform: rotate(45deg) scale(.94); }
+    @media (hover: hover) and (pointer: fine) { .ticker:hover .ticker-track { animation-play-state: paused; } }
+    @media (hover: none) { .svc-card:not(.open):hover { border-color: var(--border); } }
   </style>
 </head>
 <body>
-<div class="cursor" id="cursor"></div>
-<div class="cursor-ring" id="cursorRing"></div>
 
 <nav aria-label="Main navigation">
   <a href="#" class="nav-logo">Pei<span>sing</span></a>
@@ -1709,100 +1639,19 @@
 
 <section id="work" aria-label="Work experience">
 
-  <!-- ── HORIZONTAL TIMELINE RAIL ── -->
-  <div class="tl-pin" id="tlPin">
-  <div class="tl-rail-wrap reveal">
-    <p class="section-label" style="padding:0 3rem;">&#10022; Career Timeline</p>
-    <div class="tl-rail-scroll">
-      <div class="tl-rail">
-
-        <!-- LINE -->
-        <div class="rail-line"></div>
-
-        <!-- 2016 Amazing Borneo -->
-        <div class="rail-node" style="left:0%">
-          <div class="rail-dot"></div>
-          <div class="rail-card rail-card--left">
-            <span class="rail-year">2016</span>
-            <span class="rail-co">Amazing Borneo</span>
-            <span class="rail-loc">Sabah, MY</span>
-          </div>
-        </div>
-
-        <!-- 2019 PM at Amazing Borneo -->
-        <div class="rail-node" style="left:14%">
-          <div class="rail-dot rail-dot--amber"></div>
-          <div class="rail-card">
-            <span class="rail-year">2019</span>
-            <span class="rail-co">Project Manager</span>
-            <span class="rail-loc">Amazing Borneo</span>
-          </div>
-        </div>
-
-        <!-- Feb 2022 Process Greenery -->
-        <div class="rail-node" style="left:32%">
-          <div class="rail-dot"></div>
-          <div class="rail-card rail-card--left">
-            <span class="rail-year">Feb 2022</span>
-            <span class="rail-co">Process Greenery</span>
-            <span class="rail-loc">Malaysia (Remote)</span>
-          </div>
-        </div>
-
-        <!-- Sept 2022 move to SG -->
-        <div class="rail-node" style="left:46%">
-          <div class="rail-dot rail-dot--amber rail-dot--lg"></div>
-          <div class="rail-card">
-            <span class="rail-year">Sept 2022</span>
-            <span class="rail-co">&#x2708; Moved to SG</span>
-            <span class="rail-loc">Product Manager, SaaS</span>
-          </div>
-        </div>
-
-        <!-- 2023 Kiosk + payments -->
-        <div class="rail-node" style="left:60%">
-          <div class="rail-dot rail-dot--amber"></div>
-          <div class="rail-card rail-card--left">
-            <span class="rail-year">2023</span>
-            <span class="rail-co">Kiosk &amp; Payments</span>
-            <span class="rail-loc">First hardware launch</span>
-          </div>
-        </div>
-
-        <!-- 2024 CRM + QR -->
-        <div class="rail-node" style="left:74%">
-          <div class="rail-dot rail-dot--amber"></div>
-          <div class="rail-card">
-            <span class="rail-year">2024</span>
-            <span class="rail-co">Loyalty &amp; QR Ordering</span>
-            <span class="rail-loc">0&rarr;1 products</span>
-          </div>
-        </div>
-
-        <!-- 2025 Mobile + Ecom -->
-        <div class="rail-node" style="left:86%">
-          <div class="rail-dot rail-dot--amber"></div>
-          <div class="rail-card rail-card--left">
-            <span class="rail-year">2025</span>
-            <span class="rail-co">Mobile App &amp; E-commerce</span>
-            <span class="rail-loc">First consumer app launch</span>
-          </div>
-        </div>
-
-        <!-- 2026 now -->
-        <div class="rail-node" style="left:100%">
-          <div class="rail-dot rail-dot--amber rail-dot--lg rail-dot--pulse"></div>
-          <div class="rail-card">
-            <span class="rail-year">2026</span>
-            <span class="rail-co">Platform &amp; Payments</span>
-            <span class="rail-loc">&#10022; Now</span>
-          </div>
-        </div>
-
-      </div>
-    </div>
-    <p class="rail-hint">&#8592; scroll to explore &nbsp; &#8594;</p>
-  </div>
+  <!-- ── CAREER TIMELINE ── -->
+  <div class="career reveal">
+    <p class="section-label">&#10022; Career Timeline</p>
+    <ol class="career-line">
+      <li><span class="career-year">2016</span><span class="career-co">Amazing Borneo</span><span class="career-loc">Sabah, MY</span></li>
+      <li><span class="career-year">2019</span><span class="career-co">Project Manager</span><span class="career-loc">Amazing Borneo</span></li>
+      <li><span class="career-year">Feb 2022</span><span class="career-co">Process Greenery</span><span class="career-loc">Malaysia (Remote)</span></li>
+      <li class="is-key"><span class="career-year">Sept 2022</span><span class="career-co">&#x2708; Moved to SG</span><span class="career-loc">Product Manager, SaaS</span></li>
+      <li><span class="career-year">2023</span><span class="career-co">Kiosk &amp; Payments</span><span class="career-loc">First hardware launch</span></li>
+      <li><span class="career-year">2024</span><span class="career-co">Loyalty &amp; QR Ordering</span><span class="career-loc">0&rarr;1 products</span></li>
+      <li><span class="career-year">2025</span><span class="career-co">Mobile App &amp; <i>E-commerce</i></span><span class="career-loc">First consumer app launch</span></li>
+      <li class="is-key"><span class="career-year">2026</span><span class="career-co">Platform &amp; Payments</span><span class="career-loc">&#10022; Now</span></li>
+    </ol>
   </div>
 
   <!-- ── SERVICE BUCKETS ── -->
@@ -2098,16 +1947,6 @@
   document.querySelectorAll('.drawer-link').forEach(l => l.addEventListener('click', () => toggleDrawer(false)));
   document.addEventListener('keydown', e => { if(e.key==='Escape' && drawer.classList.contains('open')) { toggleDrawer(false); hamburger.focus(); } });
 
-  const cur = document.getElementById('cursor');
-  const ring = document.getElementById('cursorRing');
-  let mx=0,my=0,rx=0,ry=0;
-  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
-  (function loop(){
-    cur.style.left=mx+'px';cur.style.top=my+'px';
-    rx+=(mx-rx)*.11;ry+=(my-ry)*.11;
-    ring.style.left=rx+'px';ring.style.top=ry+'px';
-    requestAnimationFrame(loop);
-  })();
   const els = document.querySelectorAll('.reveal');
   const obs = new IntersectionObserver((entries)=>{
     entries.forEach((e,i)=>{ if(e.isIntersecting){ setTimeout(()=>e.target.classList.add('visible'),i*60); obs.unobserve(e.target); } });
@@ -2130,63 +1969,6 @@
   }
   setupExpandCards('.prod-card');
   setupExpandCards('.svc-card');
-
-  // Drag scroll on timeline
-  const rail = document.querySelector('.tl-rail-scroll');
-  if (rail) {
-    let isDown = false, startX, scrollLeft;
-    rail.addEventListener('mousedown', e => { isDown = true; startX = e.pageX - rail.offsetLeft; scrollLeft = rail.scrollLeft; });
-    rail.addEventListener('mouseleave', () => isDown = false);
-    rail.addEventListener('mouseup', () => isDown = false);
-    rail.addEventListener('mousemove', e => {
-      if (!isDown) return;
-      e.preventDefault();
-      const x = e.pageX - rail.offsetLeft;
-      rail.scrollLeft = scrollLeft - (x - startX);
-    });
-  }
-
-  // Scroll-linked timeline: pin the rail while the page scrolls past it,
-  // and map vertical scroll to horizontal position (down = right, up = left).
-  (function() {
-    const pin = document.getElementById('tlPin');
-    if (!pin) return;
-    const wrap = pin.querySelector('.tl-rail-wrap');
-    const sc = pin.querySelector('.tl-rail-scroll');
-    const nav = document.querySelector('nav');
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let max = 0, topOffset = 72, ticking = false;
-
-    function layout() {
-      if (reduce.matches) {
-        pin.classList.remove('is-pinned');
-        pin.style.height = '';
-        return;
-      }
-      pin.classList.add('is-pinned');
-      topOffset = (nav ? nav.offsetHeight : 64) + 8;
-      pin.style.setProperty('--tl-top', topOffset + 'px');
-      max = Math.max(0, sc.scrollWidth - sc.clientWidth);
-      pin.style.height = (wrap.offsetHeight + max) + 'px';
-      update();
-    }
-    function update() {
-      ticking = false;
-      if (!pin.classList.contains('is-pinned') || max === 0) return;
-      const range = pin.offsetHeight - wrap.offsetHeight;
-      const passed = topOffset - pin.getBoundingClientRect().top;
-      const p = Math.min(1, Math.max(0, passed / range));
-      sc.scrollLeft = p * max;
-    }
-    window.addEventListener('scroll', function() {
-      if (!ticking) { ticking = true; requestAnimationFrame(update); }
-    }, { passive: true });
-    window.addEventListener('resize', layout);
-    window.addEventListener('load', layout);
-    if (reduce.addEventListener) reduce.addEventListener('change', layout);
-    layout();
-  })();
-
 
   // Dynamic product tenure — started Sept 2022
   (function() {

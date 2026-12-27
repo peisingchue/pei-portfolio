@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Peising Chue | Product Manager, SaaS Platforms | Singapore</title>
-  <meta name="description" content="Peising Chue is a Product Manager in Singapore with four years in SaaS: loyalty, POS, ordering and integrations, from requirements to launch." />
+  <title>Peising Chue | Product &amp; Project Management | Singapore</title>
+  <meta name="description" content="Product Manager in Singapore. See how Peising Chue runs SaaS products and projects, from requirements and stakeholder decisions to testing, launch and beyond." />
   <meta name="author" content="Peising Chue" />
   <meta name="google-site-verification" content="f5tYVLJgwYc32aYSDZ-JUWYQo30NdyTxPw01CAQJx_0" />
   <meta name="robots" content="index, follow" />
@@ -18,7 +18,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://aboutpeising.com/" />
   <meta property="og:title" content="Peising Chue — Product Manager, Singapore" />
-  <meta property="og:description" content="Product Manager connecting business needs, technology and delivery. Four years in SaaS platforms, from 0→1 builds to cross-functional launches." />
+  <meta property="og:description" content="How I take software from first request to launch, and keep it running. Product and project management case studies." />
   <meta property="og:image" content="https://aboutpeising.com/og-image.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -30,7 +30,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content="https://aboutpeising.com/" />
   <meta name="twitter:title" content="Peising Chue — Product Manager, Singapore" />
-  <meta name="twitter:description" content="Product Manager connecting business needs, technology and delivery. Four years in SaaS platforms, from 0→1 builds to cross-functional launches." />
+  <meta name="twitter:description" content="How I take software from first request to launch, and keep it running. Product and project management case studies." />
   <meta name="twitter:image" content="https://aboutpeising.com/og-image.jpg" />
   <meta name="twitter:image:alt" content="Peising Chue, Product Manager in Singapore" />
 
@@ -50,7 +50,7 @@
       "@type": "ProfilePage",
       "@id": "https://aboutpeising.com/#profile",
       "url": "https://aboutpeising.com/",
-      "name": "Peising Chue | Product Manager, SaaS Platforms | Singapore",
+      "name": "Peising Chue | Product & Project Management | Singapore",
       "isPartOf": {
         "@id": "https://aboutpeising.com/#website"
       },
@@ -74,9 +74,15 @@
         "addressCountry": "SG"
       },
       "email": "peisingc@gmail.com",
-      "description": "Product Manager in Singapore with four years managing SaaS products across loyalty, POS, ordering and integrations.",
+      "description": "Product Manager in Singapore with four years managing SaaS products and projects, from requirements to launch and ongoing improvement.",
       "knowsAbout": [
         "Product Management",
+        "Project Management",
+        "Stakeholder Management",
+        "Requirements Gathering",
+        "Backlog Management",
+        "Kanban",
+        "Product Lifecycle Management",
         "Technical Product Management",
         "SaaS Product Management",
         "Product Strategy",
@@ -1139,6 +1145,31 @@
     @media (max-width: 360px) { .section-title { font-size: min(44px, 11.5vw); } }
       .prev-card, .note-card, .skill-tag { transition: none; }
     .more-samples-link { padding: .85rem 0; }
+  
+    /* how I work */
+    .how { margin-bottom: 6rem; }
+    .how .section-title { max-width: 20ch; }
+    .how-intro { max-width: 36rem; margin: 1.5rem 0 3.5rem; font-size: 1.05rem; line-height: 1.75; color: var(--body); }
+    .how-steps { list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .how-steps li { position: relative; padding: 2rem 1.5rem 0 0; border-top: 2px solid var(--accent); }
+    .how-steps li::before { content: ''; position: absolute; left: 0; top: -8px; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); }
+    .how-steps h3 { font-size: 1.35rem; font-weight: 600; line-height: 1.3; margin-bottom: .5rem; }
+    .how-steps p { font-size: 1rem; line-height: 1.55; color: var(--body); }
+    .how-habits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem 2.5rem; margin-top: 3.5rem; padding: 2rem; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; }
+    .how-habits dt { font-weight: 600; color: var(--accent); margin-bottom: .3rem; }
+    .how-habits dd { margin: 0; line-height: 1.6; color: var(--body); }
+    .case-study--rule .cs-steps { grid-template-columns: minmax(0, 1fr); gap: .9rem; }
+    @media (max-width: 1150px) { .how-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 3rem; } }
+    @media (max-width: 760px) {
+      .how { margin-bottom: 4rem; }
+      .how-intro { margin-bottom: 2.25rem; }
+      .how-steps { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+      .how-steps li { border-top: 0; border-left: 2px solid var(--accent); margin-left: 6px; padding: 0 0 1.75rem 1.6rem; }
+      .how-steps li:last-child { padding-bottom: 0; }
+      .how-steps li::before { left: -8px; top: 5px; }
+      .how-habits { grid-template-columns: minmax(0, 1fr); margin-top: 2.25rem; padding: 1.5rem min(1.5rem, 6vw); }
+    }
+    .note-name, .cs-rule-question { font-size: 1.05rem; }
   </style>
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -1207,73 +1238,81 @@
   <li>Dive Certified</li>
 </ul>
 
-<section id="work-samples" aria-label="Selected work">
+<section id="work-samples" aria-label="How I work and case studies">
+  <section class="how reveal" aria-labelledby="how-title">
+    <h2 class="section-title" id="how-title">How I Run Products and Projects</h2>
+    <p class="how-intro">I look after several software products at the same time. This is how I take an idea from first request to launch, and keep it running afterwards. It&rsquo;s a Kanban-style way of working: clear requirements, a visible backlog and testing in stages.</p>
+    <ol class="how-steps">
+      <li><h3>Understand the problem</h3><p>I write down what happens today, who it affects and what should change.</p></li>
+      <li><h3>Set the scope</h3><p>I agree what&rsquo;s in, what&rsquo;s out and which decisions are still open.</p></li>
+      <li><h3>Make it clear</h3><p>Written requirements, a clickable prototype and a checklist of what &ldquo;done&rdquo; means.</p></li>
+      <li><h3>Build in the open</h3><p>One shared board. Work that touches several products gets one main card, with a linked card for each.</p></li>
+      <li><h3>Test in stages</h3><p>A test environment first, then live, then real users. Problems go back with steps and screenshots.</p></li>
+      <li><h3>Keep watching</h3><p>A release stays under watch before I close it. What we learn goes back on the board.</p></li>
+    </ol>
+    <dl class="how-habits">
+      <div><dt>Every week</dt><dd>Management gets a short update: what moved, what&rsquo;s next and the key dates.</dd></div>
+      <div><dt>When plans change</dt><dd>I update the written requirements, so everyone builds from the same version.</dd></div>
+      <div><dt>When something breaks</dt><dd>Live problems go first, ahead of new features. I retest the fix before it goes out.</dd></div>
+    </dl>
+  </section>
+
   <div class="samples-header reveal">
-    <div>
-      <h2 class="section-title">Three Projects, Up Close</h2>
-    </div>
+    <h2 class="section-title">Case Studies: Launch, Align, Improve</h2>
   </div>
 
-  <!-- ── CASE STUDY 1: launch, then improve ── -->
+  <!-- CASE STUDY 1: launch, then improve -->
   <div class="case-study case-study--loop reveal">
     <div class="case-study-info">
-      <span class="case-study-label">&#10022; Case Study &nbsp;&middot;&nbsp; 0&rarr;1 Product</span>
-      <h3 class="case-study-title">Loyalty Platform, Built From Zero</h3>
-      <p class="case-study-sub">Loyalty &amp; membership &nbsp;&middot;&nbsp; Live since Apr 2024</p>
+      <span class="case-study-label">&#10022; Product lifecycle</span>
+      <h3 class="case-study-title">Launching From Zero, Then Keeping It Running</h3>
+      <p class="case-study-sub">Customer rewards platform &nbsp;&middot;&nbsp; Live since Apr 2024</p>
     </div>
     <figure class="cs-loop">
       <ol class="cs-line">
-        <li><span>What merchants and outlet staff need day to day</span></li>
-        <li><span>A first version that could launch</span></li>
+        <li><span>What owners and staff need every day</span></li>
+        <li><span>A small first version</span></li>
         <li class="is-launch"><span><b>April 2024</b>Launched</span></li>
       </ol>
-      <svg class="cs-cycle" viewBox="0 0 340 200" role="img" aria-label="After launch, live merchant feedback led to small improvements, again and again through 2025">
+      <svg class="cs-cycle" viewBox="0 0 340 200" role="img" aria-label="After launch, feedback from real users led to small improvements, again and again">
         <path class="cs-entry" d="M0 100 H50"/>
         <ellipse cx="170" cy="100" rx="120" ry="52"/>
         <path class="cs-arrow" d="M282 92 l8 11 l8 -11"/><path class="cs-arrow" d="M42 108 l8 -11 l8 11"/>
         <circle cx="170" cy="48" r="7"/><circle cx="170" cy="152" r="7"/>
-        <text x="170" y="27">Live merchant feedback</text>
-        <text class="cs-when" x="170" y="106">Through 2025</text>
+        <text x="170" y="27">Feedback from real users</text>
+        <text class="cs-when" x="170" y="106">Ever since</text>
         <text x="170" y="184">Small improvements</text>
       </svg>
     </figure>
     <dl class="cs-steps">
-        <div><dt>Context</dt><dd>Merchants wanted to own their customer relationships. Until then, they rented them through third-party loyalty tools.</dd></div>
-        <div><dt>Challenge</dt><dd>Build a loyalty product from nothing, tightly connected to the point-of-sale, with no product playbook to follow.</dd></div>
-        <div><dt>My role</dt><dd>Sole PM, from first spec through launch and beyond.</dd></div>
-        <div><dt>My approach</dt><dd>Started from what merchants and outlet staff need day to day, defined a first version that could launch, then improved it in small steps on live merchant feedback.</dd></div>
-        <div><dt>Outcome</dt><dd>Launched in April 2024 and kept improving through 2025. The biggest lesson came after launch: support, migrations and edge cases are where trust is built.</dd></div>
+        <div><dt>Situation</dt><dd>Businesses wanted to know their regular customers and reward them for coming back. We had no product yet, and no playbook to follow.</dd></div>
+        <div><dt>How I managed it</dt><dd>As the only product manager, I started with what owners and staff need every day. We launched a small first version, then improved it in steps using their feedback.</dd></div>
+        <div><dt>Result</dt><dd>Launched in April 2024 and still improving. My biggest lesson: trust is built after launch, by supporting people, moving their old data safely and fixing the unusual cases.</dd></div>
       </dl>
-    <div class="case-study-tags">
-        <span>CRM</span><span>Loyalty</span><span>Member Portal</span><span>Integration</span>
-      </div>
+    <div class="case-study-tags"><span>0&rarr;1 Product</span><span>Product Lifecycle</span><span>CRM &amp; Loyalty</span><span>System Integration</span></div>
   </div>
 
-  <!-- ── CASE STUDY 2: before and after ── -->
+  <!-- CASE STUDY 2: before and after -->
   <div class="case-study case-study--turn reveal">
     <div class="case-study-info">
-      <span class="case-study-label">&#10022; Case Study &nbsp;&middot;&nbsp; Cross-functional</span>
-      <h3 class="case-study-title">Consumer App for a Restaurant Group</h3>
-      <p class="case-study-sub">Mobile app &nbsp;&middot;&nbsp; Apr &ndash; Sep 2025</p>
+      <span class="case-study-label">&#10022; Stakeholder management</span>
+      <h3 class="case-study-title">Getting Decisions Made When No One Owned Them</h3>
+      <p class="case-study-sub">Customer mobile app &nbsp;&middot;&nbsp; Apr &ndash; Sep 2025</p>
       <dl class="cs-steps">
-        <div><dt>Context</dt><dd>A restaurant group wanted its own consumer app, built on our platform.</dd></div>
-        <div><dt>Challenge</dt><dd>No product owner on the client side, several layers of stakeholders, and a developer who needed clear answers to keep moving.</dd></div>
-        <div><dt>My role</dt><dd>Owned the product decisions end to end, through to the App Store and Play Store release.</dd></div>
-        <div><dt>My approach</dt><dd>Turned scattered requests into structured documents and short presentations, so decisions got made. Mapped every flow to prototype detail before development, so most questions were answered up front.</dd></div>
-        <div><dt>Outcome</dt><dd>The developer had almost no questions during the build, and the app shipped on both stores. Lesson: when nobody owns the decisions, writing them down is how you own them.</dd></div>
+        <div><dt>Situation</dt><dd>A client wanted its own customer app. Many people had a say, but no one on their side had the final word. The developer needed clear answers to keep moving.</dd></div>
+        <div><dt>How I managed it</dt><dd>I turned scattered requests into clear documents and short presentations, so decisions got made. I mapped every step in a prototype before development, and owned the product decisions through to release.</dd></div>
+        <div><dt>Result</dt><dd>The developer had almost no questions during the build, and the app shipped on both app stores. When nobody owns the decisions, writing them down is how you own them.</dd></div>
       </dl>
-      <div class="case-study-tags">
-        <span>Mobile App</span><span>iOS</span><span>Android</span><span>Stakeholder Management</span>
-      </div>
+      <div class="case-study-tags"><span>Stakeholder Management</span><span>Requirements</span><span>Prototyping</span><span>iOS &amp; Android</span></div>
     </div>
     <figure class="cs-turn">
       <div class="cs-stage cs-before">
         <p class="cs-stage-name">Before</p>
-        <ul><li>Scattered requests</li><li>Several layers of stakeholders</li><li>No product owner on the client side</li></ul>
+        <ul><li>Scattered requests</li><li>Many people with a say</li><li>No one with the final word</li></ul>
       </div>
       <div class="cs-stage cs-did">
         <p class="cs-stage-name">What I did</p>
-        <ul><li>Structured documents</li><li>Short presentations</li><li>Every flow mapped to prototype detail</li></ul>
+        <ul><li>Clear documents</li><li>Short presentations</li><li>Every step mapped in a prototype</li></ul>
       </div>
       <div class="cs-stage cs-after">
         <p class="cs-stage-name">After</p>
@@ -1282,66 +1321,62 @@
     </figure>
   </div>
 
-  <!-- ── CASE STUDY 3: fixing my own rule ── -->
+  <!-- CASE STUDY 3: changing course -->
   <div class="case-study case-study--rule reveal">
     <div class="case-study-info">
-      <span class="case-study-label">&#10022; Case Study &middot; Product Rules</span>
-      <h3 class="case-study-title">Fixing My Own Rule</h3>
-      <p class="case-study-sub">Promotions &amp; vouchers &middot; Jul &ndash; Sep 2026</p>
-      <div class="case-study-tags"><span>Loyalty</span><span>Edge Cases</span><span>Prototyping</span><span>Testing</span></div>
+      <span class="case-study-label">&#10022; Continuous improvement</span>
+      <h3 class="case-study-title">Changing Course When My First Fix Wasn&rsquo;t Enough</h3>
+      <p class="case-study-sub">Rules for ending a promotion &middot; Jul &ndash; Sep 2026</p>
+      <div class="case-study-tags"><span>Problem Solving</span><span>Edge Cases</span><span>Prototyping</span><span>User Acceptance Testing</span></div>
     </div>
     <dl class="cs-steps">
-      <div><dt>Problem</dt><dd>Merchants couldn&rsquo;t end a promotion without affecting vouchers customers already held.</dd></div>
-      <div><dt>My role</dt><dd>Wrote the rules, built the prototype and tested the flow.</dd></div>
-      <div><dt>First fix</dt><dd>I separated the two. It solved that, but left one merchant unable to stop vouchers with no expiry.</dd></div>
-      <div><dt>Second fix</dt><dd>I mapped every voucher state, prototyped the flow and tested it. Merchants can now pause, expire or revoke.</dd></div>
-      <div><dt>Lesson</dt><dd>Test each rule against unusual setups before development starts.</dd></div>
-    </dl>
-    <h4 class="cs-rule-question">When a merchant switches a promotion off, what happens to vouchers customers already hold?</h4>
-    <figure class="cs-rule" aria-label="What happens to vouchers customers already hold when a merchant switches a promotion off">
-      
+        <div><dt>Situation</dt><dd>When a business ended a promotion, the vouchers its customers were already holding stopped working too.</dd></div>
+        <div><dt>How I managed it</dt><dd>My first fix let customers keep their vouchers, but one business then had no way to stop vouchers with no end date. So I listed every case, built a prototype and tested a second version.</dd></div>
+        <div><dt>Result</dt><dd>Businesses now choose what happens. I also learned to test each rule against unusual cases before development starts.</dd></div>
+      </dl>
+    <h4 class="cs-rule-question">A business ends a promotion. What happens to the vouchers customers already hold?</h4>
+    <figure class="cs-rule" aria-label="How the rule changed over three versions">
       <div class="cs-rule-stages">
         <div><p class="cs-stage-name">At first</p><p class="cs-rule-line"><b>They stop working</b>Customers lose them.</p></div>
-        <div><p class="cs-stage-name">First fix</p><p class="cs-rule-line"><b>They always stay</b>Even ones with no expiry.</p></div>
-        <div class="cs-rule-now"><p class="cs-stage-name">Now, the merchant chooses</p>
+        <div><p class="cs-stage-name">First fix</p><p class="cs-rule-line"><b>They always stay</b>Even ones with no end date.</p></div>
+        <div class="cs-rule-now"><p class="cs-stage-name">Now, the business chooses</p>
           <ul>
-            <li><b>Pause</b><span>They stay. The promotion can resume later.</span></li>
-            <li><b>Expire and keep</b><span>The promotion ends. They stay.</span></li>
-            <li><b>Expire and revoke</b><span>The promotion ends. Unused ones stop working.</span></li>
+            <li><b>Pause</b><span>Vouchers still work. The promotion can resume later.</span></li>
+            <li><b>End and keep</b><span>The promotion ends. Vouchers still work.</span></li>
+            <li><b>End and cancel</b><span>The promotion ends. Unused vouchers stop working.</span></li>
           </ul>
         </div>
       </div>
     </figure>
   </div>
 
-  <!-- Product thinking in practice -->
-  <section class="notes-block reveal" aria-label="Product thinking in practice">
-    <h3 class="notes-title">Small calls that mattered</h3>
+  <section class="notes-block reveal" aria-label="Everyday product decisions">
+    <h3 class="notes-title">Everyday decisions that keep things running</h3>
     <div class="notes-grid">
       <article class="note-card">
-        <p class="note-tag">Checking before release</p>
-        <h4 class="note-name">The email that didn&rsquo;t go out</h4>
-        <p class="note-line">Before a campaign feature went live, I found its launch email would also reach members with no voucher. I asked for it to be switched off first, then set a clear rule for who gets one.</p>
+        <p class="note-tag">Release management</p>
+        <h4 class="note-name">The email I held back</h4>
+        <p class="note-line">Before a new campaign tool went live, I found its email would also reach people with nothing to claim. I asked for it to be switched off first, then set a clear rule for who gets one.</p>
       </article>
       <article class="note-card">
         <p class="note-tag">Working within limits</p>
-        <h4 class="note-name">Order before you&rsquo;re seated</h4>
-        <p class="note-line">Diners build an order while they wait, then pick it up by scanning the table QR. Saving it in their browser meant the POS didn&rsquo;t need to change.</p>
+        <h4 class="note-name">A new feature, same core system</h4>
+        <p class="note-line">Customers can build an order while they wait, then bring it up later by scanning a code. Saving it on their own phone meant the core system didn&rsquo;t need to change.</p>
       </article>
       <article class="note-card">
-        <p class="note-tag">Cross-channel consistency</p>
-        <h4 class="note-name">The same price, whichever way you order</h4>
-        <p class="note-line">Kept payment behaviour consistent across self-service channels by deciding which system owns each rule.</p>
+        <p class="note-tag">Consistency across products</p>
+        <h4 class="note-name">One rule, one owner</h4>
+        <p class="note-line">Several products take payments. I decided which system is in charge of each payment rule, so they all behave the same way.</p>
       </article>
       <article class="note-card">
-        <p class="note-tag">Balancing business goals with user friction</p>
+        <p class="note-tag">Business goals and user experience</p>
         <h4 class="note-name">Helpful nudges over hard blocks</h4>
-        <p class="note-line">Let new members skip a sign-up step and told them what they&apos;d miss. Forcing it risked losing sign-ups.</p>
+        <p class="note-line">I let new members skip a sign-up step and told them what they&rsquo;d miss. Forcing it risked losing sign-ups.</p>
       </article>
       <article class="note-card">
-        <p class="note-tag">Data judgement</p>
+        <p class="note-tag">Data quality</p>
         <h4 class="note-name">Reports that show their gaps</h4>
-        <p class="note-line">Where old data couldn&apos;t be recovered, I labelled the gap clearly.</p>
+        <p class="note-line">Some old data couldn&rsquo;t be recovered. I labelled the gap clearly, so nobody reads it as a real result.</p>
       </article>
     </div>
   </section>

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Peising Chue | Product &amp; Project Management | Singapore</title>
-  <meta name="description" content="Product Manager in Singapore. See how Peising Chue runs SaaS products and projects, from requirements and stakeholder decisions to testing, launch and beyond." />
+  <meta name="description" content="Product Manager in Singapore. See how Peising Chue runs SaaS products and projects the agile way, from backlog and requirements to UAT, launch and beyond." />
   <meta name="author" content="Peising Chue" />
   <meta name="google-site-verification" content="f5tYVLJgwYc32aYSDZ-JUWYQo30NdyTxPw01CAQJx_0" />
   <meta name="robots" content="index, follow" />
@@ -81,7 +81,9 @@
         "Stakeholder Management",
         "Requirements Gathering",
         "Backlog Management",
+        "Agile Product Development",
         "Kanban",
+        "Release Management",
         "Product Lifecycle Management",
         "Technical Product Management",
         "SaaS Product Management",
@@ -1151,24 +1153,40 @@
     .how .section-title { max-width: 20ch; }
     .how-intro { max-width: 36rem; margin: 1.5rem 0 3.5rem; font-size: 1.05rem; line-height: 1.75; color: var(--body); }
     .how-steps { list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
-    .how-steps li { position: relative; padding: 2rem 1.5rem 0 0; border-top: 2px solid var(--accent); }
-    .how-steps li::before { content: ''; position: absolute; left: 0; top: -8px; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); }
+    .how-steps li { position: relative; padding: 2rem 1.5rem 0 0; }
+    .how-steps li:last-child { padding-right: 1.75rem; }
+    .how-steps li::before { content: ''; position: absolute; left: 0; top: -6px; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); }
+    .how-steps li:first-child::before { left: -7px; }
     .how-steps h3 { font-size: 1.35rem; font-weight: 600; line-height: 1.3; margin-bottom: .5rem; }
     .how-steps p { font-size: 1rem; line-height: 1.55; color: var(--body); }
-    .how-habits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem 2.5rem; margin-top: 3.5rem; padding: 2rem; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; }
+    .how-cycle { position: relative; padding: 0 0 3.25rem 1.5rem; }
+    .how-cycle::before { content: ''; position: absolute; inset: 0 0 1rem 0; border: 2px solid var(--accent); border-radius: 0 14px 14px 14px; pointer-events: none; }
+    .how-cycle::after { content: ''; position: absolute; left: -6px; top: 42%; width: 12px; height: 12px; border: solid var(--accent); border-width: 2px 0 0 2px; transform: rotate(45deg); }
+    .how-return { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; line-height: 2rem; }
+    .how-return span { background: var(--surface); padding: 0 1.25rem; font-weight: 600; }
+    .how-sub { font-size: 1.35rem; font-weight: 600; margin: 3.5rem 0 1.25rem; }
+    .how-habits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 3rem; padding: 2rem; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; }
     .how-habits dt { font-weight: 600; color: var(--accent); margin-bottom: .3rem; }
-    .how-habits dd { margin: 0; line-height: 1.6; color: var(--body); }
-    .case-study--rule .cs-steps { grid-template-columns: minmax(0, 1fr); gap: .9rem; }
-    @media (max-width: 1150px) { .how-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 3rem; } }
+    .how-habits dd { margin: 0; max-width: 32rem; line-height: 1.6; color: var(--body); }
+    @media (max-width: 1150px) {
+      .how-cycle { padding: 1.75rem 1.5rem 3.5rem 0; }
+      .how-cycle::before { inset: 0 0 1rem 6px; border-radius: 0 14px 14px 0; }
+      .how-cycle::after { left: auto; right: -5px; top: 45%; }
+      .how-steps { grid-template-columns: minmax(0, 1fr); }
+      .how-steps li { margin-left: 6px; padding: 0 0 1.75rem 1.6rem; }
+      .how-steps li:last-child { padding: 0 0 0 1.6rem; }
+      .how-steps li::before, .how-steps li:first-child::before { left: -6px; top: 6px; }
+    }
     @media (max-width: 760px) {
       .how { margin-bottom: 4rem; }
       .how-intro { margin-bottom: 2.25rem; }
-      .how-steps { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
-      .how-steps li { border-top: 0; border-left: 2px solid var(--accent); margin-left: 6px; padding: 0 0 1.75rem 1.6rem; }
-      .how-steps li:last-child { padding-bottom: 0; }
-      .how-steps li::before { left: -8px; top: 5px; }
-      .how-habits { grid-template-columns: minmax(0, 1fr); margin-top: 2.25rem; padding: 1.5rem min(1.5rem, 6vw); }
+      .how-return { position: static; margin: 1.75rem 0 0 1.6rem; text-align: left; line-height: 1.45; }
+      .how-return span { padding: 0; background: none; }
+      .how-cycle { padding-bottom: 2.5rem; }
+      .how-sub { margin-top: 2.5rem; }
+      .how-habits { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding: 1.5rem min(1.5rem, 6vw); }
     }
+    .case-study--rule .cs-steps { grid-template-columns: minmax(0, 1fr); gap: .9rem; }
     .note-name, .cs-rule-question { font-size: 1.05rem; }
   </style>
   <script>document.documentElement.classList.add('js');</script>
@@ -1241,24 +1259,29 @@
 <section id="work-samples" aria-label="How I work and case studies">
   <section class="how reveal" aria-labelledby="how-title">
     <h2 class="section-title" id="how-title">How I Run Products and Projects</h2>
-    <p class="how-intro">I look after several software products at the same time. This is how I take an idea from first request to launch, and keep it running afterwards. It&rsquo;s a Kanban-style way of working: clear requirements, a visible backlog and testing in stages.</p>
-    <ol class="how-steps">
-      <li><h3>Understand the problem</h3><p>I write down what happens today, who it affects and what should change.</p></li>
-      <li><h3>Set the scope</h3><p>I agree what&rsquo;s in, what&rsquo;s out and which decisions are still open.</p></li>
-      <li><h3>Make it clear</h3><p>Written requirements, a clickable prototype and a checklist of what &ldquo;done&rdquo; means.</p></li>
-      <li><h3>Build in the open</h3><p>One shared board. Work that touches several products gets one main card, with a linked card for each.</p></li>
-      <li><h3>Test in stages</h3><p>A test environment first, then live, then real users. Problems go back with steps and screenshots.</p></li>
-      <li><h3>Keep watching</h3><p>A release stays under watch before I close it. What we learn goes back on the board.</p></li>
-    </ol>
+    <p class="how-intro">I work the agile way: small releases, short feedback loops and a backlog everyone can see. I run several products at once, across POS, QR ordering, self-service kiosks, mobile apps and loyalty, and they all follow the same cycle.</p>
+    <div class="how-cycle">
+      <ol class="how-steps">
+        <li><h3>Discovery</h3><p>Gather requirements from stakeholders: what happens today, who it affects and what should change.</p></li>
+        <li><h3>Prioritisation</h3><p>Rank the backlog, get the team&rsquo;s estimates and agree what&rsquo;s in scope and what isn&rsquo;t.</p></li>
+        <li><h3>Definition</h3><p>Write the PRD, prototype the flow and set acceptance criteria, so &ldquo;done&rdquo; means the same to everyone.</p></li>
+        <li><h3>Development</h3><p>Split the work into small cards on a Kanban board. One epic links the work across products.</p></li>
+        <li><h3>QA and UAT</h3><p>Test in staging, then production, then with real users. Bugs go back with steps and screenshots.</p></li>
+        <li><h3>Release and review</h3><p>Ship it, monitor it and collect feedback before closing the card.</p></li>
+      </ol>
+      <p class="how-return"><span>Feedback goes back into the backlog, and the next iteration starts</span></p>
+    </div>
+    <h3 class="how-sub">Keeping delivery on track</h3>
     <dl class="how-habits">
-      <div><dt>Every week</dt><dd>Management gets a short update: what moved, what&rsquo;s next and the key dates.</dd></div>
-      <div><dt>When plans change</dt><dd>I update the written requirements, so everyone builds from the same version.</dd></div>
-      <div><dt>When something breaks</dt><dd>Live problems go first, ahead of new features. I retest the fix before it goes out.</dd></div>
+      <div><dt>Every week: status reporting</dt><dd>Management gets a short update on progress, next steps and key milestones.</dd></div>
+      <div><dt>When scope changes: change management</dt><dd>I update the PRD and brief the developers, so everyone builds from the same version.</dd></div>
+      <div><dt>When something breaks: incident triage</dt><dd>F&amp;B moves fast, and our users are serving customers in real time. Live issues come first: I check the impact, prioritise the fix and retest it before release.</dd></div>
+      <div><dt>When timelines overlap: team decision first</dt><dd>If urgent work clashes with a project timeline, I discuss it with the team before promising a date. We weigh the impact, agree what moves and adjust the plan.</dd></div>
     </dl>
   </section>
 
   <div class="samples-header reveal">
-    <h2 class="section-title">Case Studies: Launch, Align, Improve</h2>
+    <h2 class="section-title">Case Studies: Launch, Align, Adapt, Improve</h2>
   </div>
 
   <!-- CASE STUDY 1: launch, then improve -->
@@ -1271,7 +1294,7 @@
     <figure class="cs-loop">
       <ol class="cs-line">
         <li><span>What owners and staff need every day</span></li>
-        <li><span>A small first version</span></li>
+        <li><span>MVP: a small first version</span></li>
         <li class="is-launch"><span><b>April 2024</b>Launched</span></li>
       </ol>
       <svg class="cs-cycle" viewBox="0 0 340 200" role="img" aria-label="After launch, feedback from real users led to small improvements, again and again">
@@ -1286,10 +1309,10 @@
     </figure>
     <dl class="cs-steps">
         <div><dt>Situation</dt><dd>Businesses wanted to know their regular customers and reward them for coming back. We had no product yet, and no playbook to follow.</dd></div>
-        <div><dt>How I managed it</dt><dd>As the only product manager, I started with what owners and staff need every day. We launched a small first version, then improved it in steps using their feedback.</dd></div>
-        <div><dt>Result</dt><dd>Launched in April 2024 and still improving. My biggest lesson: trust is built after launch, by supporting people, moving their old data safely and fixing the unusual cases.</dd></div>
+        <div><dt>How I managed it</dt><dd>As the only product manager, I started discovery with what owners and staff need every day. We launched an MVP, then improved it release by release using their feedback.</dd></div>
+        <div><dt>Result</dt><dd>Launched in April 2024. It has grown to nine reward types, with one customer record shared across seven channels. One recent feature was released two days after it was requested.</dd></div>
       </dl>
-    <div class="case-study-tags"><span>0&rarr;1 Product</span><span>Product Lifecycle</span><span>CRM &amp; Loyalty</span><span>System Integration</span></div>
+    <div class="case-study-tags"><span>0&rarr;1 Product</span><span>MVP</span><span>Product Lifecycle</span><span>CRM &amp; Loyalty</span><span>System Integration</span></div>
   </div>
 
   <!-- CASE STUDY 2: before and after -->
@@ -1300,7 +1323,7 @@
       <p class="case-study-sub">Customer mobile app &nbsp;&middot;&nbsp; Apr &ndash; Sep 2025</p>
       <dl class="cs-steps">
         <div><dt>Situation</dt><dd>A client wanted its own customer app. Many people had a say, but no one on their side had the final word. The developer needed clear answers to keep moving.</dd></div>
-        <div><dt>How I managed it</dt><dd>I turned scattered requests into clear documents and short presentations, so decisions got made. I mapped every step in a prototype before development, and owned the product decisions through to release.</dd></div>
+        <div><dt>How I managed it</dt><dd>I turned scattered requests into clear requirements and short presentations, so stakeholders could align and decide. I prototyped every step before development, and owned the product decisions through to release.</dd></div>
         <div><dt>Result</dt><dd>The developer had almost no questions during the build, and the app shipped on both app stores. When nobody owns the decisions, writing them down is how you own them.</dd></div>
       </dl>
       <div class="case-study-tags"><span>Stakeholder Management</span><span>Requirements</span><span>Prototyping</span><span>iOS &amp; Android</span></div>
@@ -1321,7 +1344,22 @@
     </figure>
   </div>
 
-  <!-- CASE STUDY 3: changing course -->
+  <!-- CASE STUDY 3: scope change -->
+  <div class="case-study case-study--rule reveal">
+    <div class="case-study-info">
+      <span class="case-study-label">&#10022; Scope and change management</span>
+      <h3 class="case-study-title">Keeping Delivery Moving When the Scope Changed</h3>
+      <p class="case-study-sub">Order-ahead feature for QR ordering &middot; Jul 2026</p>
+      <div class="case-study-tags"><span>PRD</span><span>Acceptance Criteria</span><span>Change Management</span><span>UAT</span></div>
+    </div>
+    <dl class="cs-steps">
+        <div><dt>Situation</dt><dd>A client wanted customers to build an order while queueing, on a tight timeline. Midway through development, management asked for a different flow.</dd></div>
+        <div><dt>How I managed it</dt><dd>I agreed an approach with the tech leads that left the core system unchanged, then wrote a PRD with 14 acceptance criteria. When the flow changed, I documented the new scope, briefed the developer again and retested.</dd></div>
+        <div><dt>Result</dt><dd>Released to production in the same month it was requested, then handed to operations for user acceptance testing.</dd></div>
+      </dl>
+  </div>
+
+  <!-- CASE STUDY 4: changing course -->
   <div class="case-study case-study--rule reveal">
     <div class="case-study-info">
       <span class="case-study-label">&#10022; Continuous improvement</span>
@@ -1331,7 +1369,7 @@
     </div>
     <dl class="cs-steps">
         <div><dt>Situation</dt><dd>When a business ended a promotion, the vouchers its customers were already holding stopped working too.</dd></div>
-        <div><dt>How I managed it</dt><dd>My first fix let customers keep their vouchers, but one business then had no way to stop vouchers with no end date. So I listed every case, built a prototype and tested a second version.</dd></div>
+        <div><dt>How I managed it</dt><dd>My first fix let customers keep their vouchers, but feedback showed a gap: one business had no way to stop vouchers with no end date. So I mapped the edge cases, prototyped a second iteration and tested it.</dd></div>
         <div><dt>Result</dt><dd>Businesses now choose what happens. I also learned to test each rule against unusual cases before development starts.</dd></div>
       </dl>
     <h4 class="cs-rule-question">A business ends a promotion. What happens to the vouchers customers already hold?</h4>
@@ -1354,14 +1392,14 @@
     <h3 class="notes-title">Everyday decisions that keep things running</h3>
     <div class="notes-grid">
       <article class="note-card">
-        <p class="note-tag">Release management</p>
+        <p class="note-tag">Release risk</p>
         <h4 class="note-name">The email I held back</h4>
         <p class="note-line">Before a new campaign tool went live, I found its email would also reach people with nothing to claim. I asked for it to be switched off first, then set a clear rule for who gets one.</p>
       </article>
       <article class="note-card">
-        <p class="note-tag">Working within limits</p>
-        <h4 class="note-name">A new feature, same core system</h4>
-        <p class="note-line">Customers can build an order while they wait, then bring it up later by scanning a code. Saving it on their own phone meant the core system didn&rsquo;t need to change.</p>
+        <p class="note-tag">Incident triage</p>
+        <h4 class="note-name">A kiosk error, fixed in two days</h4>
+        <p class="note-line">Editing a set meal on the self-service kiosk caused an error. I logged it with high priority, and the fix was released two days later.</p>
       </article>
       <article class="note-card">
         <p class="note-tag">Consistency across products</p>
@@ -1369,7 +1407,7 @@
         <p class="note-line">Several products take payments. I decided which system is in charge of each payment rule, so they all behave the same way.</p>
       </article>
       <article class="note-card">
-        <p class="note-tag">Business goals and user experience</p>
+        <p class="note-tag">Product trade-offs</p>
         <h4 class="note-name">Helpful nudges over hard blocks</h4>
         <p class="note-line">I let new members skip a sign-up step and told them what they&rsquo;d miss. Forcing it risked losing sign-ups.</p>
       </article>

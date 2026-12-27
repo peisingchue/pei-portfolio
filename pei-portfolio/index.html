@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Peising Chue | Product Manager, SaaS Platforms | Singapore</title>
-  <meta name="description" content="Peising Chue is a Product Manager in Singapore with four years in SaaS: loyalty, POS, ordering and payment integration, from requirements to launch." />
+  <meta name="description" content="Peising Chue is a Product Manager in Singapore with four years in SaaS: loyalty, POS, ordering and integrations, from requirements to launch." />
   <meta name="author" content="Peising Chue" />
   <meta name="google-site-verification" content="f5tYVLJgwYc32aYSDZ-JUWYQo30NdyTxPw01CAQJx_0" />
   <meta name="robots" content="index, follow" />
@@ -74,7 +74,7 @@
         "addressCountry": "SG"
       },
       "email": "peisingc@gmail.com",
-      "description": "Product Manager in Singapore with four years managing SaaS products across loyalty, POS, ordering and payment integration.",
+      "description": "Product Manager in Singapore with four years managing SaaS products across loyalty, POS, ordering and integrations.",
       "knowsAbout": [
         "Product Management",
         "Technical Product Management",
@@ -86,7 +86,7 @@
         "Platform Integration",
         "Loyalty and CRM",
         "POS Systems",
-        "Payment Integration",
+        "System Integration",
         "User Acceptance Testing",
         "AI-assisted Product Management"
       ],
@@ -1361,25 +1361,32 @@
       .cs-cycle { width: calc(100% + 43px); max-width: none; margin: calc((100% + 43px) * -.25) 0 0 calc((100% + 43px) * -.147 + 7px); }
       .cs-before li { padding: .7rem .8rem; font-size: 1rem; }
     }
-    /* ── CAREER TIMELINE: all on one screen ── */
-    .career { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 2rem 1rem 2.25rem 2rem; }
+    /* ── CAREER TIMELINE: date, role, company, place at every stop ── */
+    .career { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 2rem 2rem 2.25rem; }
     .career .section-label { margin-bottom: 1.75rem; }
-    .career-line { list-style: none; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); background: linear-gradient(var(--accent), var(--accent)) 0 7px / calc(87.5% + 8px) 2px no-repeat; }
-    .career-line li { position: relative; padding: 2rem .9rem 0 0; }
-    .career-line li::before { content: ''; position: absolute; left: 0; top: 3px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
-    .career-line .is-key::before { top: 0; width: 16px; height: 16px; }
-    .career-line span { display: block; }
+    .career-line { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 2.4fr); background: linear-gradient(var(--accent), var(--accent)) 0 7px / 100% 2px no-repeat; }
+    .career-line > li { position: relative; padding: 2rem 1.5rem 0 0; }
+    .career-line > li:last-child { padding-right: 0; }
+    .career-line > li::before { content: ''; position: absolute; left: 0; top: 2px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+    .career-line > li > span { display: block; }
     .career-year { font-size: .95rem; font-weight: 600; color: var(--accent); }
-    .career-co { font-size: 1rem; font-weight: 600; line-height: 1.3; margin: .2rem 0 .25rem; }
-    .career-co i { font-style: normal; white-space: nowrap; }
-    .career-loc { font-size: .9rem; line-height: 1.4; color: var(--muted); }
+    .career-role { font-size: 1.08rem; font-weight: 600; line-height: 1.3; margin: .25rem 0 .35rem; }
+    .career-co { font-size: .98rem; line-height: 1.4; color: var(--body); }
+    .career-loc { font-size: .9rem; line-height: 1.5; color: var(--muted); }
+    .career-work { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-top: 1.1rem; padding-top: 1.1rem; border-top: 1px solid var(--border); }
+    .career-work li { font-size: .92rem; line-height: 1.4; color: var(--body); }
+    .career-work b { display: block; font-weight: 600; color: var(--text); }
     @media (max-width: 1100px) {
       .career { padding: 1.5rem; }
-      .career-line { display: block; background: linear-gradient(var(--accent), var(--accent)) 7px 10px / 2px calc(100% - 75px) no-repeat; }
-      .career-line li { padding: 0 0 1.15rem 2.1rem; }
-      .career-line li:last-child { padding-bottom: 0; }
-      .career-line li::before { left: 3px; top: 7px; }
-      .career-line .is-key::before { left: 0; top: 4px; }
+      .career-line { display: block; background: none; }
+      .career-line > li { padding: 0 0 1.6rem 2.1rem; }
+      .career-line > li:last-child { padding-bottom: 0; }
+      .career-line > li::before { left: 0; top: 6px; }
+      .career-line > li:not(:last-child)::after { content: ''; position: absolute; left: 5px; top: 12px; bottom: -8px; width: 2px; background: var(--accent); }
+    }
+    @media (max-width: 700px) {
+      .career-work { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+      .career-work b { display: inline-block; width: 3.4rem; }
     }
 
     /* ── MOTION: one quick entrance, feedback only where something responds ── */
@@ -1419,6 +1426,50 @@
     .svc-card.open .prod-expand-hint:active { transform: rotate(45deg) scale(.94); }
     @media (hover: hover) and (pointer: fine) { .ticker:hover .ticker-track { animation-play-state: paused; } }
     @media (hover: none) { .svc-card:not(.open):hover { border-color: var(--border); } }
+    /* ── CASE STUDY 3, NOTES, AI EXAMPLE ── */
+    .case-study--rule { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 2.5rem 4rem; }
+    .case-study--rule .cs-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 2.5rem; margin: 0; }
+    .cs-rule { grid-column: 1 / -1; }
+    .cs-rule figcaption { font-size: 1.08rem; font-weight: 600; margin-bottom: 1.25rem; }
+    .cs-rule-stages { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, .8fr) minmax(0, 1.7fr); gap: 3rem; align-items: stretch; }
+    .cs-rule-stages > div { position: relative; display: flex; flex-direction: column; }
+    .cs-rule-stages > div:not(:last-child)::after { content: ''; position: absolute; right: -1.75rem; top: 58%; width: 11px; height: 11px; border: solid var(--accent); border-width: 2px 2px 0 0; transform: rotate(45deg); }
+    .cs-rule-line { flex: 1; border: 1.5px dashed #6b6153; border-radius: 8px; padding: 1.2rem; color: var(--body); line-height: 1.45; }
+    .cs-rule-line b { display: block; color: var(--text); font-size: 1.08rem; margin-bottom: .3rem; }
+    .cs-rule-now ul { flex: 1; list-style: none; border: 1.5px solid var(--accent); border-radius: 8px; }
+    .cs-rule-now li { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr); gap: 1rem; padding: .95rem 1.2rem; line-height: 1.4; }
+    .cs-rule-now li + li { border-top: 1px solid #5c4520; }
+    .cs-rule-now b { color: var(--accent); }
+    .cs-rule-now span { color: var(--body); }
+    .notes-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .note-card { grid-column: span 2; }
+    .note-card:nth-child(n+4) { grid-column: span 3; }
+    .ai-example { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 2rem 2.25rem; }
+    .ai-example h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: 1.25rem; }
+    .ai-example ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; padding-left: 1.2rem; }
+    .ai-example li { color: var(--body); line-height: 1.6; padding-left: .3rem; }
+    .ai-example li::marker { color: var(--accent); font-weight: 600; }
+    .ai-example b { color: var(--text); font-weight: 600; }
+    .ai-example p { color: var(--body); margin-top: 1.5rem; line-height: 1.6; }
+    @media (max-width: 1100px) {
+      .note-card, .note-card:nth-child(n+4) { grid-column: span 3; }
+      .note-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+      .cs-rule-stages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cs-rule-now { grid-column: 1 / -1; }
+      .cs-rule-stages > div:nth-child(2)::after { right: auto; left: 1.4rem; top: auto; bottom: -1.8rem; transform: rotate(135deg); }
+    }
+    @media (max-width: 900px) {
+      .case-study--rule { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+      .case-study--rule .cs-steps { grid-template-columns: minmax(0, 1fr); gap: .9rem; }
+      .ai-example { padding: 1.5rem; }
+      .ai-example ol { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+    }
+    @media (max-width: 600px) {
+      .notes-grid, .cs-rule-stages { grid-template-columns: minmax(0, 1fr); }
+      .note-card, .note-card:nth-child(n+4), .cs-rule-now { grid-column: auto; }
+      .cs-rule-stages > div:first-child::after { right: auto; left: 1.4rem; top: auto; bottom: -1.8rem; transform: rotate(135deg); }
+      .cs-rule-now li { grid-template-columns: minmax(0, 1fr); gap: .2rem; }
+    }
   </style>
 </head>
 <body>
@@ -1484,7 +1535,7 @@
     <span class="ticker-item"><span class="ticker-dot"></span>SaaS Platforms</span>
     <span class="ticker-item"><span class="ticker-dot"></span>Loyalty &amp; CRM</span>
     <span class="ticker-item"><span class="ticker-dot"></span>POS &amp; Ordering</span>
-    <span class="ticker-item"><span class="ticker-dot"></span>Payment Integration</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>System Integration</span>
     <span class="ticker-item"><span class="ticker-dot"></span>0 &rarr; 1 Products</span>
     <span class="ticker-item"><span class="ticker-dot"></span>Cross-functional Delivery</span>
     <span class="ticker-item"><span class="ticker-dot"></span>AI-assisted PM</span>
@@ -1495,7 +1546,7 @@
     <span class="ticker-item"><span class="ticker-dot"></span>SaaS Platforms</span>
     <span class="ticker-item"><span class="ticker-dot"></span>Loyalty &amp; CRM</span>
     <span class="ticker-item"><span class="ticker-dot"></span>POS &amp; Ordering</span>
-    <span class="ticker-item"><span class="ticker-dot"></span>Payment Integration</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>System Integration</span>
     <span class="ticker-item"><span class="ticker-dot"></span>0 &rarr; 1 Products</span>
     <span class="ticker-item"><span class="ticker-dot"></span>Cross-functional Delivery</span>
     <span class="ticker-item"><span class="ticker-dot"></span>AI-assisted PM</span>
@@ -1509,7 +1560,7 @@
   <div class="samples-header reveal">
     <div>
       <p class="section-label">&#10022; Selected Work</p>
-      <h2 class="section-title">Two Products, Up Close</h2>
+      <h2 class="section-title">Three Projects, Up Close</h2>
     </div>
   </div>
 
@@ -1581,15 +1632,51 @@
     </figure>
   </div>
 
+  <!-- ── CASE STUDY 3: fixing my own rule ── -->
+  <div class="case-study case-study--rule reveal">
+    <div class="case-study-info">
+      <span class="case-study-label">&#10022; Case Study &middot; Product Rules</span>
+      <h3 class="case-study-title">Fixing My Own Rule</h3>
+      <p class="case-study-sub">Promotions &amp; vouchers &middot; Jul &ndash; Sep 2026</p>
+      <div class="case-study-tags"><span>Loyalty</span><span>Edge Cases</span><span>Prototyping</span><span>Testing</span></div>
+    </div>
+    <dl class="cs-steps">
+      <div><dt>Problem</dt><dd>Merchants couldn&rsquo;t end a promotion without affecting vouchers customers already held.</dd></div>
+      <div><dt>My role</dt><dd>Wrote the rules, built the prototype and tested the flow.</dd></div>
+      <div><dt>First fix</dt><dd>I separated the two. It solved that, but left one merchant unable to stop vouchers with no expiry.</dd></div>
+      <div><dt>Second fix</dt><dd>I mapped every voucher state, prototyped the flow and tested it. Merchants can now pause, expire or revoke.</dd></div>
+      <div><dt>Lesson</dt><dd>Test each rule against unusual setups before development starts.</dd></div>
+    </dl>
+    <figure class="cs-rule" aria-label="What happens to vouchers customers already hold when a merchant switches a promotion off">
+      <figcaption>When a merchant switches a promotion off, what happens to vouchers customers already hold?</figcaption>
+      <div class="cs-rule-stages">
+        <div><p class="cs-stage-name">At first</p><p class="cs-rule-line"><b>They stop working</b>Customers lose them.</p></div>
+        <div><p class="cs-stage-name">First fix</p><p class="cs-rule-line"><b>They always stay</b>Even ones with no expiry.</p></div>
+        <div class="cs-rule-now"><p class="cs-stage-name">Now, the merchant chooses</p>
+          <ul>
+            <li><b>Pause</b><span>They stay. The promotion can resume later.</span></li>
+            <li><b>Expire and keep</b><span>The promotion ends. They stay.</span></li>
+            <li><b>Expire and revoke</b><span>The promotion ends. Unused ones stop working.</span></li>
+          </ul>
+        </div>
+      </div>
+    </figure>
+  </div>
+
   <!-- Product thinking in practice -->
   <div class="notes-block reveal">
     <p class="section-label">&#10022; Product Thinking in Practice</p>
     <h3 class="notes-title">Small calls that mattered</h3>
     <div class="notes-grid">
       <article class="note-card">
-        <p class="note-tag">Matching system behaviour to how users think</p>
-        <h4 class="note-name">Promotions that end the way merchants expect</h4>
-        <p class="note-line">The system and merchants had different ideas of what &ldquo;ending&rdquo; a campaign meant, so I made the choice explicit instead of assuming.</p>
+        <p class="note-tag">Checking before release</p>
+        <h4 class="note-name">The email that didn&rsquo;t go out</h4>
+        <p class="note-line">Before a campaign feature went live, I found its launch email would also reach members with no voucher. I asked for it to be switched off first, then set a clear rule for who gets one.</p>
+      </article>
+      <article class="note-card">
+        <p class="note-tag">Working within limits</p>
+        <h4 class="note-name">Order before you&rsquo;re seated</h4>
+        <p class="note-line">Diners build an order while they wait, then pick it up by scanning the table QR. Saving it in their browser meant the POS didn&rsquo;t need to change.</p>
       </article>
       <article class="note-card">
         <p class="note-tag">Cross-channel consistency</p>
@@ -1643,14 +1730,17 @@
   <div class="career reveal">
     <p class="section-label">&#10022; Career Timeline</p>
     <ol class="career-line">
-      <li><span class="career-year">2016</span><span class="career-co">Amazing Borneo</span><span class="career-loc">Sabah, MY</span></li>
-      <li><span class="career-year">2019</span><span class="career-co">Project Manager</span><span class="career-loc">Amazing Borneo</span></li>
-      <li><span class="career-year">Feb 2022</span><span class="career-co">Process Greenery</span><span class="career-loc">Malaysia (Remote)</span></li>
-      <li class="is-key"><span class="career-year">Sept 2022</span><span class="career-co">&#x2708; Moved to SG</span><span class="career-loc">Product Manager, SaaS</span></li>
-      <li><span class="career-year">2023</span><span class="career-co">Kiosk &amp; Payments</span><span class="career-loc">First hardware launch</span></li>
-      <li><span class="career-year">2024</span><span class="career-co">Loyalty &amp; QR Ordering</span><span class="career-loc">0&rarr;1 products</span></li>
-      <li><span class="career-year">2025</span><span class="career-co">Mobile App &amp; <i>E-commerce</i></span><span class="career-loc">First consumer app launch</span></li>
-      <li class="is-key"><span class="career-year">2026</span><span class="career-co">Platform &amp; Payments</span><span class="career-loc">&#10022; Now</span></li>
+      <li><span class="career-year">2016</span><span class="career-role">Sales Coordinator</span><span class="career-co">Amazing Borneo</span><span class="career-loc">Sabah, Malaysia</span></li>
+      <li><span class="career-year">2019</span><span class="career-role">Project Manager</span><span class="career-co">Amazing Borneo</span><span class="career-loc">Sabah, Malaysia</span></li>
+      <li><span class="career-year">Feb 2022</span><span class="career-role">Digital Marketing Project Manager</span><span class="career-co">Process Greenery</span><span class="career-loc">Malaysia (remote)</span></li>
+      <li><span class="career-year">Sept 2022 &ndash; now</span><span class="career-role">Product Manager</span><span class="career-co">SaaS company</span><span class="career-loc">Singapore</span>
+        <ul class="career-work" aria-label="What I worked on in this role">
+          <li><b>2023</b>Self-service kiosk</li>
+          <li><b>2024</b>Loyalty &amp; QR ordering</li>
+          <li><b>2025</b>Mobile app &amp; <span style="white-space:nowrap">e-commerce</span></li>
+          <li><b>2026</b>Platform &amp; loyalty</li>
+        </ul>
+      </li>
     </ol>
   </div>
 
@@ -1687,7 +1777,7 @@
             </div>
             <div class="svc-product-item">
               <div class="svc-product-name">My role</div>
-              <p>Requirements and specs, working through them with developers and QA, then UAT, rollout and client training.</p>
+              <p>Requirements and specs, working through them with developers and QA, then UAT and rollout.</p>
             </div>
             <div class="svc-product-item">
               <div class="svc-product-name">My contribution</div>
@@ -1742,12 +1832,11 @@
         <div class="svc-card-inner">
           <div class="svc-top">
             <span class="svc-icon">&#9632;</span>
-            <button type="button" class="prod-expand-hint" aria-expanded="false" aria-controls="svc-detail-3" aria-label="More about Payments &amp; Integrations">+</button>
+            <button type="button" class="prod-expand-hint" aria-expanded="false" aria-controls="svc-detail-3" aria-label="More about Integrations &amp; Payments">+</button>
           </div>
-          <h3 class="svc-name">Payments<br>&amp; Integrations</h3>
-          <p class="svc-line">Keeping payments predictable across channels, and connecting third-party services without one-off builds.</p>
+          <h3 class="svc-name">Integrations<br>&amp; Payments</h3>
+          <p class="svc-line">Connecting third-party services without one-off builds, and keeping payments predictable across channels.</p>
           <div class="svc-products">
-            <span>Payment Platforms</span>
             <span>Third-party Integrations</span>
             <span>Cross-platform Coordination</span>
             <span>Payment Workflows</span>
@@ -1847,7 +1936,7 @@
       <div class="skills-tags">
         <span class="skill-tag">SaaS Platforms</span>
         <span class="skill-tag">System &amp; API Integration</span>
-        <span class="skill-tag">POS, Ordering &amp; Payments</span>
+        <span class="skill-tag">POS &amp; Ordering</span>
         <span class="skill-tag">Loyalty &amp; CRM</span>
         <span class="skill-tag">Data Validation</span>
       </div>
@@ -1857,7 +1946,6 @@
       <div class="skills-tags">
         <span class="skill-tag">Engineering, Design &amp; QA</span>
         <span class="skill-tag">Stakeholder Management</span>
-        <span class="skill-tag">Client Communication &amp; Training</span>
         <span class="skill-tag">Cross-border Teams</span>
         <span class="skill-tag">English, Mandarin &amp; Malay</span>
       </div>
@@ -1876,37 +1964,14 @@
   <div class="ai-tools-block reveal" style="margin-top:3rem;">
     <p class="section-label" style="margin-bottom:.6rem;">&#10022; AI in my workflow</p>
     <p class="ai-intro">I use AI as a working assistant, not a replacement for judgement. I check everything it drafts.</p>
-    <div class="ai-tools-grid">
-      <div class="ai-tool-card">
-        <div class="ai-tool-icon">&#9670;</div>
-        <div class="ai-tool-name">Requirements &amp; PRDs</div>
-        <div class="ai-tool-desc">First drafts of PRDs and requirement docs from rough notes, which I then edit.</div>
-      </div>
-      <div class="ai-tool-card">
-        <div class="ai-tool-icon">&#9670;</div>
-        <div class="ai-tool-name">User stories</div>
-        <div class="ai-tool-desc">Turning agreed scope into user stories and acceptance criteria.</div>
-      </div>
-      <div class="ai-tool-card">
-        <div class="ai-tool-icon">&#9670;</div>
-        <div class="ai-tool-name">Workflow exploration</div>
-        <div class="ai-tool-desc">Sketching alternative flows quickly, so the team reacts to something concrete.</div>
-      </div>
-      <div class="ai-tool-card">
-        <div class="ai-tool-icon">&#9670;</div>
-        <div class="ai-tool-name">Test cases</div>
-        <div class="ai-tool-desc">Generating test scenarios from specs, then reviewing them by hand before UAT.</div>
-      </div>
-      <div class="ai-tool-card">
-        <div class="ai-tool-icon">&#9670;</div>
-        <div class="ai-tool-name">Feedback analysis</div>
-        <div class="ai-tool-desc">Grouping client requests and user feedback into themes I can prioritise.</div>
-      </div>
-      <div class="ai-tool-card">
-        <div class="ai-tool-icon">&#9670;</div>
-        <div class="ai-tool-name">Backlog &amp; status reporting</div>
-        <div class="ai-tool-desc">Tidying backlogs and drafting weekly status summaries.</div>
-      </div>
+    <div class="ai-example">
+      <h3>One real example: testing a campaign feature</h3>
+      <ol>
+        <li><b>I wrote the test plan.</b> Which members should get a voucher, which shouldn&rsquo;t, and the edge cases in between.</li>
+        <li><b>AI ran through the cases</b> and wrote up what it found.</li>
+        <li><b>I checked the findings</b> and retested after the developers replied, because not everything AI reports is a real bug.</li>
+      </ol>
+      <p>I also use it for research, requirements and prototypes. The product decisions stay with me.</p>
     </div>
   </div>
 </section>

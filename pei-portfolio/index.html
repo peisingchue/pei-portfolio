@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Peising Chue | Product &amp; Project Management | Singapore</title>
+  <title>Peising Chue | Product Manager in Singapore | Agile &amp; SaaS</title>
   <meta name="description" content="Product Manager in Singapore. See how Peising Chue runs SaaS products and projects the agile way, from backlog and requirements to UAT, launch and beyond." />
   <meta name="author" content="Peising Chue" />
   <meta name="google-site-verification" content="f5tYVLJgwYc32aYSDZ-JUWYQo30NdyTxPw01CAQJx_0" />
@@ -50,11 +50,11 @@
       "@type": "ProfilePage",
       "@id": "https://aboutpeising.com/#profile",
       "url": "https://aboutpeising.com/",
-      "name": "Peising Chue | Product & Project Management | Singapore",
+      "name": "Peising Chue | Product Manager in Singapore | Agile & SaaS",
       "isPartOf": {
         "@id": "https://aboutpeising.com/#website"
       },
-      "dateModified": "2026-12-27",
+      "dateModified": "2026-12-28",
       "mainEntity": {
         "@id": "https://aboutpeising.com/#person"
       }
@@ -62,6 +62,7 @@
     {
       "@type": "Person",
       "name": "Peising Chue",
+      "alternateName": ["Pei Sing Chue", "Chue Pei Sing"],
       "url": "https://aboutpeising.com/",
       "image": "https://aboutpeising.com/peising-chue-photo.jpg",
       "sameAs": [
@@ -205,7 +206,6 @@
     /* SKILLS */
     #skills { padding:8rem 3rem; background:var(--surface); }
     .skills-header { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:3.5rem; flex-wrap:wrap; gap:1rem; }
-    .skills-count { font-family:'Outfit',sans-serif; font-size:.6rem; letter-spacing:.2em; color:var(--muted); text-transform:uppercase; }
     .skills-tags { display:flex; flex-wrap:wrap; gap:.75rem; }
     .skill-tag { font-family:'Outfit',sans-serif; font-size:.62rem; letter-spacing:.1em; text-transform:uppercase; border:1px solid var(--border); color:var(--text); padding:.5rem 1rem; transition:border-color .2s,color .2s,background .2s; cursor:default; }
     .skill-tag.hot { border-color:var(--accent2); color:var(--accent2); }
@@ -247,18 +247,7 @@
 
 
     /* ── PRODUCT CARDS ── */
-    .prod-section { padding: 6rem 3rem; background: var(--bg); }
     .prod-header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 3rem; flex-wrap: wrap; gap: 1rem; }
-    .prod-sub { font-family: 'Outfit',sans-serif; font-size: .58rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
-    .prod-card {
-      background: var(--surface);
-      border-left: 3px solid var(--border);
-      cursor: pointer;
-      transition: border-color .2s, transform .2s;
-      overflow: hidden;
-    }
-    .prod-card:hover { border-left-color: var(--accent); }
-    .prod-card.open { border-left-color: var(--accent); }
 
     /* ── BEFORE TECH / EDUCATION ── */
     .prev-section { background: var(--surface); padding: 5rem 3rem; }
@@ -269,14 +258,6 @@
     .prev-title { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: .04em; color: var(--text); margin-bottom: .4rem; }
     .prev-period { font-family: 'Outfit',sans-serif; font-size: .58rem; letter-spacing: .15em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.2rem; }
     .prev-desc { font-size: .88rem; line-height: 1.8; color: rgba(242,237,230,.55); font-weight: 300; margin-bottom: 1.5rem; }
-    .prev-roles { display: flex; flex-wrap: wrap; gap: .4rem; }
-    .prev-roles span {
-      font-family: 'Outfit',sans-serif; font-size: .5rem;
-      letter-spacing: .08em; text-transform: uppercase;
-      border: 1px solid var(--border); padding: .2rem .5rem; color: var(--muted);
-    }
-    .cert-block { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
-    .cert-block .section-label { margin-bottom: 1rem; }
     .cert-item { display: block; text-decoration: none; padding: .9rem 0; border-bottom: 1px solid var(--border); }
     .cert-item:last-child { border-bottom: none; }
     .cert-name { font-size: .95rem; color: var(--text); font-weight: 500; line-height: 1.4; transition: color .2s; }
@@ -286,7 +267,7 @@
 
     @media(max-width:900px){
       .prev-grid { grid-template-columns: 1fr; }
-      .prod-section, .prev-section { padding: 4rem 1.5rem; }
+       .prev-section { padding: 4rem 1.5rem; }
     }
     
 
@@ -355,7 +336,6 @@
       /* Timeline rail */
 
       /* Product cards */
-      .prod-section { padding: 4rem 1.5rem; }
       .prod-header { margin-bottom: 2rem; }
 
       /* Prev section */
@@ -410,53 +390,8 @@
     /* ── TIMELINE RAIL: cleaner ── */
 
     .prod-header { margin-bottom: 4rem; }
-    .prod-sub { font-size: .62rem; }
-
-    .prod-card {
-      background: var(--surface);
-      border-left: none;
-      border: 1px solid var(--border);
-      border-radius: 0;
-      position: relative;
-      overflow: visible;
-      transition: background .3s ease, transform .3s ease, box-shadow .3s ease;
-    }
-    .prod-card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, rgba(245,166,35,.04) 0%, transparent 60%);
-      opacity: 0;
-      transition: opacity .3s;
-      pointer-events: none;
-    }
-    .prod-card:hover {
-      background: var(--surface2);
-      box-shadow: 0 20px 60px rgba(0,0,0,.5);
-      border-color: rgba(245,166,35,.3);
-      z-index: 2;
-    }
-    .prod-card:hover::before { opacity: 1; }
-    .prod-card.open {
-      background: var(--surface2);
-      border-color: var(--accent);
-      z-index: 3;
-    }
 
     /* expand hint icon */
-    .prod-expand-hint {
-      position: absolute; right: 0; top: 0;
-      width: 22px; height: 22px;
-      border: 1px solid var(--border);
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 14px; color: var(--muted);
-      transition: border-color .2s, color .2s, transform .3s;
-      line-height: 1;
-      user-select: none;
-    }
-    .prod-card:hover .prod-expand-hint { border-color: var(--accent); color: var(--accent); }
-    .prod-card.open .prod-expand-hint { transform: rotate(45deg); border-color: var(--accent); color: var(--accent); }
 
     .prev-grid { gap: 1px; }
     .prev-card {
@@ -484,12 +419,10 @@
     html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 
     /* ── SECTION REVEAL: stagger children ── */
-    .prod-card.reveal { transition-delay: calc(var(--i, 0) * 80ms); }
 
     @media(max-width:900px){
       #about { padding: 5rem 1.5rem; }
       #skills { padding: 5rem 1.5rem; }
-      .prod-section { padding: 5rem 1.5rem; }
       .prev-section { padding: 5rem 1.5rem; }
       #work-samples { padding: 5rem 1.5rem; }
       #contact { padding: 5rem 1.5rem; }
@@ -537,12 +470,6 @@
       z-index: 3;
     }
     .svc-card-inner { padding: 2.4rem 2.2rem 2rem; }
-
-    .svc-top {
-      display: flex; align-items: center;
-      justify-content: space-between;
-      margin-bottom: 1.6rem;
-    }
     .svc-name {
       font-family: 'Bebas Neue', sans-serif;
       font-size: 2rem; line-height: 1;
@@ -575,38 +502,10 @@
     }
 
     /* detail expand */
-    .svc-detail {
-      max-height: 0; overflow: hidden;
-    }
-    .svc-card.open .svc-detail { max-height: 900px; }
-
-    .svc-detail-inner {
-      padding: 0 2.2rem 2.2rem;
-      border-top: 1px solid var(--border);
-      display: flex; flex-direction: column; gap: 0;
-    }
-    .svc-product-item {
-      padding: 1.4rem 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .svc-product-item:last-child { border-bottom: none; padding-bottom: 0; }
-    .svc-product-name {
-      font-weight: 700; font-size: .88rem;
-      letter-spacing: .04em; color: var(--text);
-      margin-bottom: .5rem;
-      display: flex; align-items: center;
-      gap: .6rem; flex-wrap: wrap;
-    }
-    .svc-product-item p {
-      font-size: .83rem; line-height: 1.85;
-      color: rgba(242,237,230,.55);
-      font-weight: 300;
-    }
 
     @media(max-width:900px){
       .svc-grid { grid-template-columns: 1fr; }
       .svc-card-inner { padding: 1.8rem 1.5rem 1.6rem; }
-      .svc-detail-inner { padding: 0 1.5rem 1.5rem; }
       .svc-name { font-size: 1.7rem; }
     }
     
@@ -647,7 +546,6 @@
     #about   { padding: 8rem 3rem; }
     #skills  { padding: 8rem 3rem; }
     #work    { padding: 8rem 3rem; }
-    .prod-section  { padding: 8rem 3rem; }
     .prev-section  { padding: 8rem 3rem; }
     #work-samples { padding: 8rem 3rem; }
     #contact { padding: 8rem 3rem; }
@@ -657,14 +555,13 @@
       #about   { padding: 5rem 1.5rem; }
       #skills  { padding: 5rem 1.5rem; }
       #work    { padding: 5rem 1.5rem; }
-      .prod-section  { padding: 5rem 1.5rem; }
       .prev-section  { padding: 5rem 1.5rem; }
       #work-samples { padding: 5rem 1.5rem; }
       #contact { padding: 5rem 1.5rem; }
     }
 
     @media (max-width: 480px) {
-      #about, #skills, #work, .prod-section, .prev-section, #contact {
+      #about, #skills, #work, .prev-section, #contact {
         padding-left: 1.25rem;
         padding-right: 1.25rem;
       }
@@ -738,22 +635,6 @@
     }
 
     /* More samples footer line */
-    .more-samples {
-      margin-top: 3rem;
-      padding-top: 2rem;
-      border-top: 1px solid var(--border);
-      text-align: center;
-    }
-    .more-samples-label {
-      font-family: 'Outfit',sans-serif;
-      font-size: .6rem; letter-spacing: .16em;
-      text-transform: uppercase; color: var(--muted);
-    }
-    .more-samples-link {
-      color: var(--accent); text-decoration: none;
-      transition: opacity .2s;
-    }
-    .more-samples-link:hover { opacity: .7; }
 
     @media (max-width: 900px) {
       .case-study {
@@ -781,12 +662,12 @@
     body::after { opacity: .2; }
 
     /* Body copy: larger, regular weight, ~11:1 contrast */
-    .hero-desc, .about-text, .prev-desc, .svc-line, .svc-product-item p, .contact-sub {
+    .hero-desc, .about-text, .prev-desc, .svc-line, .contact-sub {
       color: var(--body) !important;
       font-weight: 400;
     }
     .about-text, .prev-desc, .contact-sub { font-size: 1.05rem; line-height: 1.75; }
-     .svc-line, .svc-product-item p { font-size: 1rem; line-height: 1.7; }
+     .svc-line { font-size: 1rem; line-height: 1.7; }
     .hero-desc { font-size: 1.2rem; line-height: 1.65; color: var(--body); }
     .hero-desc strong, .about-text strong { font-weight: 600; }
 
@@ -795,8 +676,7 @@
       font-family: 'Outfit', sans-serif; font-size: .95rem; font-weight: 600;
       letter-spacing: .02em; text-transform: none;
     }
-     .prev-period, .cert-meta, .case-study-sub, .skills-count,
-    .prod-sub, .footer-copy, .footer-top, .more-samples-label, .stat-label {
+     .prev-period, .cert-meta, .case-study-sub, .footer-copy, .footer-top, .stat-label {
       font-family: 'Outfit', sans-serif; font-size: .88rem; font-weight: 500;
       letter-spacing: .01em; text-transform: none;
     }
@@ -804,14 +684,14 @@
     .hero-role { color: var(--muted); }
 
     /* Chips and badges */
-    .skill-tag, .prev-roles span,
+    .skill-tag,
     .svc-products span, .case-study-tags span,
     .nav-badge, .drawer-badge {
       font-family: 'Outfit', sans-serif; font-size: .82rem; font-weight: 500;
       letter-spacing: .01em; text-transform: none; border-radius: 4px;
     }
     .skill-tag { font-size: .92rem; padding: .55rem 1rem; color: var(--text); border-color: #3a3328; }
-     .prev-roles span, .svc-products span, .case-study-tags span {
+      .svc-products span, .case-study-tags span {
       color: var(--body); border-color: #3a3328; padding: .3rem .65rem;
     }
 
@@ -830,10 +710,10 @@
     /* Cards: separated tiles with soft corners instead of 1px hairline grids */
     .svc-grid, .prev-grid { gap: 16px; }
     .stats-grid { gap: 10px; margin-top: 10px; }
-    .svc-card, .prod-card, .prev-card, .stat {
+    .svc-card, .prev-card, .stat {
       border-radius: 8px; border: 1px solid var(--border);
     }
-    .svc-card:hover, .prod-card:hover, .prev-card:hover { box-shadow: none;
+    .svc-card:hover, .prev-card:hover { box-shadow: none;
     }
     .photo-frame { border-radius: 8px 8px 0 0; }
     .svc-name { line-height: 1.05; }
@@ -906,20 +786,13 @@
     .samples-header, .skills-header, .prod-header { margin-bottom: 2.5rem; }
     .case-study + .case-study { margin-top: 3.5rem !important; padding-top: 3.5rem !important; }
     .notes-block { margin-top: 3.5rem; padding-top: 3.5rem; }
-    .more-samples { margin-top: 2.5rem; }
     .case-study { align-items: start; }
     /* the experience blocks were padded twice: once by the section, once by themselves */
-    .prod-section { padding: 4rem 0 0; background: none; }
     .prev-section { padding: 1rem 0 0; background: none; }
     .prev-card { padding: 2.25rem; border-radius: 8px; border: 1px solid var(--border); }
     .prev-grid { gap: 16px; }
     .svc-card { background: var(--bg); }
     /* card toggle is a real button now */
-    .prod-expand-hint { top: .9rem; right: .9rem; width: 44px; height: 44px; background: none; font: 400 1.4rem/1 'Outfit', sans-serif; color: var(--accent); cursor: pointer; }
-    .svc-top { min-height: 0; }
-    .svc-card.open .prod-expand-hint { transform: rotate(45deg); }
-    .svc-detail { visibility: hidden; }
-    .svc-card.open .svc-detail { visibility: visible; }
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     @media (max-width: 900px) {
       #hero { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; min-height: 0; padding: 6.5rem 1.5rem 3.5rem; }
@@ -928,7 +801,6 @@
       .hero-bottom { width: 100%; gap: 1.5rem; }
       #work-samples, #about, #work, #skills, #contact { padding: 4rem 1.5rem; }
       #about { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
-      .prod-section { padding: 3rem 0 0; }
       .prev-section { padding: 12px 0 0; }
       .prev-card { padding: 1.75rem 1.5rem; }
       .prev-grid { gap: 12px; }
@@ -1035,15 +907,12 @@
     .svc-card { transition: border-color .2s ease; }
     .svc-card:hover { background: var(--bg); }
     .svc-card::before { display: none; }
-    .prod-expand-hint { transition: transform .2s var(--ease-out), border-color .2s ease; }
-    .svc-detail-inner { min-height: 0; overflow: hidden; }
     .mobile-drawer { right: 0; transform: translateX(100%); visibility: hidden; transition: transform .3s var(--ease-drawer), visibility 0s .3s; }
     .mobile-drawer.open { transform: none; visibility: visible; transition: transform .3s var(--ease-drawer), visibility 0s; }
     .drawer-overlay { transition: opacity .2s ease; }
     .hamburger span { transition: transform .2s var(--ease-out), opacity .2s ease; }
     .btn-primary:active, .btn-outline:active { transform: scale(.97); }
-    .hamburger:active, .prod-expand-hint:active { transform: scale(.94); }
-    .svc-card.open .prod-expand-hint:active { transform: rotate(45deg) scale(.94); }
+    .hamburger:active { transform: scale(.94); }
     @media (hover: none) { .svc-card:not(.open):hover { border-color: var(--border); } }
     /* ── CASE STUDY 3, NOTES, AI EXAMPLE ── */
     .case-study--rule { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 2.5rem 4rem; }
@@ -1090,8 +959,7 @@
     }
     /* ── FINAL CHECKS ── */
     html:not(.js) .reveal { opacity: 1; transform: none; }
-    .more-samples-link { text-decoration: underline; text-underline-offset: 3px; }
-    .more-samples-link, .footer-top { display: inline-block; padding: .4rem 0; }
+     .footer-top { display: inline-block; padding: .4rem 0; }
     .nav-links a { padding: .5rem 0; }
     /* ── PLUGIN REVIEW FIXES ── */
     .strip { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem clamp(1.1rem, 1.55vw, 2.2rem); background: var(--accent); color: #0a0805; padding: .95rem 1.25rem; font: 400 1rem/1.3 'Bebas Neue', sans-serif; letter-spacing: .04em; }
@@ -1118,35 +986,23 @@
     .photo-frame { border-radius: 8px; }
     p, dd, li { text-wrap: pretty; }
     h1, h2, h3, h4 { text-wrap: balance; }
-    dd, .note-line, .svc-line, .svc-product-item p, .ai-intro, .ai-example p, .ai-example li, .prev-desc { max-width: 62ch; }
+    dd, .note-line, .svc-line, .ai-intro, .ai-example p, .ai-example li, .prev-desc { max-width: 62ch; }
     .cs-rule-question { grid-column: 1 / -1; font-size: 1.08rem; font-weight: 600; margin-bottom: -.75rem; }
     .stat-number svg { display: block; height: 1em; width: auto; }
     /* experience: one row per area, so an open one uses the full width */
     .svc-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
     .svc-card-inner { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); gap: .9rem 3rem; padding: 1.9rem 5rem 1.9rem 2.2rem; }
-    .svc-top { position: static; margin: 0; grid-row: 1; grid-column: 2; height: 0; }
     .svc-name { grid-column: 1; grid-row: 1 / span 2; margin: 0; }
     .svc-line { grid-column: 2; grid-row: 1; margin: 0; }
     .svc-products { grid-column: 2; grid-row: 2; margin: 0; }
-    .prod-expand-hint { top: 1.5rem; right: 1.5rem; }
-    .svc-detail, .svc-card:not(.open) .svc-detail { display: none; }
-    .svc-card.open .svc-detail { display: block; }
-    .svc-detail-inner { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; margin: 0 2.2rem; padding: 1.6rem 0 2.2rem; border-top: 1px solid var(--border); transition: opacity .2s var(--ease-out), transform .2s var(--ease-out); }
-    @starting-style { .svc-card.open .svc-detail-inner { opacity: 0; transform: translateY(-6px); } }
-    .svc-product-item { border: 0; padding: 0; }
-    @media (max-width: 1000px) { .svc-detail-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 900px) {
       .hero-facts { font-size: .98rem; margin-top: .9rem; }
       .svc-card-inner { grid-template-columns: minmax(0, 1fr); padding: 1.6rem min(1.5rem, 6vw); gap: .9rem; }
-      .svc-name, .svc-line, .svc-products, .svc-top { grid-column: 1; grid-row: auto; }
+      .svc-name, .svc-line, .svc-products { grid-column: 1; grid-row: auto; }
       .svc-name { padding-right: 3.2rem; }
-      .svc-top { order: -1; margin-bottom: -.9rem; }
-      .prod-expand-hint { top: .9rem; right: .9rem; }
-      .svc-detail-inner { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; margin: 0 min(1.5rem, 6vw); }
     }
     @media (max-width: 360px) { .section-title { font-size: min(44px, 11.5vw); } }
       .prev-card, .note-card, .skill-tag { transition: none; }
-    .more-samples-link { padding: .85rem 0; }
   
     /* how I work */
     .how { margin-bottom: 6rem; }
@@ -1189,6 +1045,23 @@
     .case-study--rule .cs-steps { grid-template-columns: minmax(0, 1fr); gap: .9rem; }
     .note-name, .cs-rule-question { font-size: 1.05rem; }
     .cs-steps dd { max-width: 34rem; }
+    /* story order: about, what, how, proof */
+    .section-lead { max-width: 34rem; font-size: 1.05rem; line-height: 1.7; color: var(--body); }
+    #about { background: var(--surface); align-items: start; }
+    #about .stat { background: var(--bg); }
+    #about .career { grid-column: 1 / -1; min-width: 0; }
+    #work { background: var(--bg); }
+    .svc-card { background: var(--surface); cursor: default; }
+    .svc-card:hover { background: var(--surface); border-color: var(--border); }
+    .svc-card-inner { padding-right: 2.2rem; }
+    .samples-header { display: block; }
+    .prod-header { display: block; }
+    .samples-header .section-lead, .prod-header .section-lead { margin-top: 1rem; }
+    #skills .prev-section { padding: 3.5rem 0 0; }
+    #skills .prev-card, #skills .prev-card:hover { background: var(--surface); }
+    #skills .prev-desc { margin-bottom: 0; }
+    @media (max-width: 900px) { .svc-card-inner { padding-right: min(1.5rem, 6vw); } }
+    .svc-line, #skills .prev-desc { max-width: 33rem; }
   </style>
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -1197,9 +1070,10 @@
 <nav aria-label="Main navigation">
   <a href="#hero" class="nav-logo">Pei<span>sing</span></a>
   <ul class="nav-links" id="navLinks">
-    <li><a href="#work-samples" class="nav-link-item">Work</a></li>
     <li><a href="#about" class="nav-link-item">About</a></li>
-    <li><a href="#work" class="nav-link-item">Experience</a></li>
+    <li><a href="#work" class="nav-link-item">What I Do</a></li>
+    <li><a href="#work-samples" class="nav-link-item">How I Work</a></li>
+    <li><a href="#case-studies" class="nav-link-item">Case Studies</a></li>
     <li><a href="#skills" class="nav-link-item">Skills</a></li>
     <li><a href="#contact" class="nav-link-item">Contact</a></li>
   </ul>
@@ -1212,9 +1086,10 @@
 </nav>
 <!-- Mobile drawer -->
 <div class="mobile-drawer" id="mobileDrawer" inert>
-  <a href="#work-samples" class="drawer-link">Selected Work</a>
   <a href="#about" class="drawer-link">About</a>
-  <a href="#work" class="drawer-link">Experience</a>
+  <a href="#work" class="drawer-link">What I Do</a>
+  <a href="#work-samples" class="drawer-link">How I Work</a>
+  <a href="#case-studies" class="drawer-link">Case Studies</a>
   <a href="#skills" class="drawer-link">Skills</a>
   <a href="#contact" class="drawer-link">Contact</a>
   <span class="drawer-badge">&#10022; Open to conversations</span>
@@ -1231,7 +1106,7 @@
   <div class="hero-bottom">
     <p class="hero-desc">I connect <strong>what the business needs</strong> with <strong>what the team can build.</strong> I&apos;m a hands-on Product Manager, most useful when requirements are unclear and several teams need to land the same thing.</p>
     <div class="hero-cta">
-      <a href="#work-samples" class="btn-primary">See My Work</a>
+      <a href="#case-studies" class="btn-primary">See My Work</a>
       <a href="#contact" class="btn-outline">Say Hello</a>
     </div>
   </div>
@@ -1257,10 +1132,73 @@
   <li>Dive Certified</li>
 </ul>
 
+<section id="about" aria-label="About Peising">
+  <div class="about-left reveal">
+    <h2 class="section-title" style="margin-bottom:1.8rem;">From Tourism to Tech</h2>
+    <p class="about-text">I grew up in Penang and started out in tourism. I spent more than five years at <strong>Amazing Borneo</strong> in Sabah, moving from sales to marketing to running projects with guides, clients, partners and senior management.</p>
+    <p class="about-text">Plans there changed all the time, and there was rarely a playbook. I learned to understand what people need, get everyone on the same page and <strong>follow through until it works.</strong> That&rsquo;s still how I work.</p>
+    <p class="about-text">In 2022 I moved into tech and crossed the causeway to Singapore. I&rsquo;m hands-on, I like clear specs, and I&rsquo;d rather flag a problem early than explain it late. <strong>Kindness is free</strong>, and it makes hard projects easier.</p>
+    <p class="about-text">Outside work I&rsquo;m usually underwater with a camera, hunting for good food, or halfway through a crochet project. <strong>Diving is life.</strong></p>
+  </div>
+  <div class="about-right reveal d1">
+    <div class="stats-grid">
+      <div class="stat"><div class="stat-number" id="tenureYears">4+</div><div class="stat-label">Years in product</div></div>
+      <div class="stat"><div class="stat-number">0&rarr;1</div><div class="stat-label">Loyalty platform built</div></div>
+      <div class="stat"><div class="stat-number">10</div><div class="stat-label">Years of work, tourism to tech</div></div>
+      <div class="stat"><div class="stat-number"><svg viewBox="0 0 48 34" width="48" height="34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h26a4 4 0 0 1 4 4v7a6 6 0 0 1-6 6h-3.500l-4-5h-7l-4 5H8a6 6 0 0 1-6-6v-7a4 4 0 0 1 4-4z"/><path d="M36 15h6V3"/></svg></div><div class="stat-label">Diver. Always.</div></div>
+    </div>
+  </div>
+  <section class="career reveal" aria-label="Career timeline">
+    <p class="section-label">&#10022; Career Timeline</p>
+    <ol class="career-line">
+      <li><span class="career-year">2016</span><span class="career-role">Sales Coordinator</span><span class="career-co">Amazing Borneo</span><span class="career-loc">Sabah, Malaysia</span></li>
+      <li><span class="career-year">2019</span><span class="career-role">Project Manager</span><span class="career-co">Amazing Borneo</span><span class="career-loc">Sabah, Malaysia</span></li>
+      <li><span class="career-year">Feb 2022</span><span class="career-role">Digital Marketing Project Manager</span><span class="career-co">Process Greenery</span><span class="career-loc">Malaysia (remote)</span></li>
+      <li><span class="career-year">Sept 2022 &ndash; now</span><span class="career-role">Product Manager</span><span class="career-co">SaaS company</span><span class="career-loc">Singapore</span>
+        <ul class="career-work" aria-label="What I worked on in this role">
+          <li><b>2023</b>Self-service kiosk</li>
+          <li><b>2024</b>Loyalty &amp; QR ordering</li>
+          <li><b>2025</b>Mobile app &amp; <span style="white-space:nowrap">e-commerce</span></li>
+          <li><b>2026</b>Platform &amp; loyalty</li>
+        </ul>
+      </li>
+    </ol>
+  </section></section>
+
+<section id="work" aria-label="What I work on">
+  <div class="prod-header reveal">
+    <h2 class="section-title">What I Work On</h2>
+    <p class="section-lead">Today I look after software that restaurants and shops run on, from the first order to the next visit.</p>
+  </div>
+  <div class="svc-grid">
+    <article class="svc-card reveal" style="--i:0">
+      <div class="svc-card-inner">
+        <h3 class="svc-name">Digital Platforms<br>&amp; Operations</h3>
+        <p class="svc-line">Tills, QR ordering, self-service kiosks and online ordering. I took over several products mid-build and saw them through to launch, including a kiosk rolled out in Singapore and Malaysia.</p>
+        <div class="svc-products"><span>POS</span><span>QR Ordering</span><span>Self-service Kiosk</span><span>E-commerce</span></div>
+      </div>
+    </article>
+    <article class="svc-card reveal" style="--i:1">
+      <div class="svc-card-inner">
+        <h3 class="svc-name">Customer Experience<br>&amp; Engagement</h3>
+        <p class="svc-line">Loyalty, memberships and the apps customers use. I also saw a large client data migration through, from the first import to the final edge case.</p>
+        <div class="svc-products"><span>Loyalty</span><span>CRM</span><span>Membership</span><span>Mobile Apps</span></div>
+      </div>
+    </article>
+    <article class="svc-card reveal" style="--i:2">
+      <div class="svc-card-inner">
+        <h3 class="svc-name">Integrations<br>&amp; Payments</h3>
+        <p class="svc-line">E-wallets, payment providers and partner systems. I contribute requirements, priorities and integration testing, because a small payment change can touch every product.</p>
+        <div class="svc-products"><span>Third-party Integrations</span><span>Payment Workflows</span><span>Integration Testing</span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
 <section id="work-samples" aria-label="How I work and case studies">
   <section class="how reveal" aria-labelledby="how-title">
     <h2 class="section-title" id="how-title">How I Run Products and Projects</h2>
-    <p class="how-intro">I work the agile way: small releases, short feedback loops and a backlog everyone can see. I run several products at once, across POS, QR ordering, self-service kiosks, mobile apps and loyalty, and they all follow the same cycle.</p>
+    <p class="how-intro">Several products, one way of working. I work the agile way: small releases, short feedback loops and a backlog everyone can see. Management gets a short update every week.</p>
     <div class="how-cycle">
       <ol class="how-steps">
         <li><h3>Discovery</h3><p>Gather requirements from stakeholders: what happens today, who it affects and what should change.</p></li>
@@ -1274,15 +1212,14 @@
     </div>
     <h3 class="how-sub">Keeping delivery on track</h3>
     <dl class="how-habits">
-      <div><dt>Every week: status reporting</dt><dd>Management gets a short update on progress, next steps and key milestones.</dd></div>
-      <div><dt>When scope changes: change management</dt><dd>The team builds from my direction, so it has to be clear. I check the change with developers and management, then update the PRD.</dd></div>
       <div><dt>When something breaks: incident triage</dt><dd>F&amp;B moves fast, and our users are serving customers in real time. Live issues come first: I check the impact, prioritise the fix and retest it before release.</dd></div>
-      <div><dt>When timelines overlap: discuss first, then commit</dt><dd>If urgent work clashes with a project timeline, I discuss it with developers and management before promising a date. We weigh the impact, agree what moves, and the team works to the new timeline.</dd></div>
+      <div><dt>When scope or timelines change: discuss first, then commit</dt><dd>The team builds from my direction, so it has to be clear. I talk to developers and management before promising a date. We weigh the impact, agree what moves, and the team works to the new timeline.</dd></div>
     </dl>
   </section>
 
-  <div class="samples-header reveal">
+  <div class="samples-header reveal" id="case-studies">
     <h2 class="section-title">Case Studies: Launch, Align, Adapt, Improve</h2>
+    <p class="section-lead">Here&rsquo;s what that looks like in practice.</p>
   </div>
 
   <!-- CASE STUDY 1: launch, then improve -->
@@ -1407,234 +1344,15 @@
         <h4 class="note-name">One rule, one owner</h4>
         <p class="note-line">Several products take payments. I decided which system is in charge of each payment rule, so they all behave the same way.</p>
       </article>
-      <article class="note-card">
-        <p class="note-tag">Product trade-offs</p>
-        <h4 class="note-name">Helpful nudges over hard blocks</h4>
-        <p class="note-line">I let new members skip a sign-up step and told them what they&rsquo;d miss. Forcing it risked losing sign-ups.</p>
-      </article>
-      <article class="note-card">
-        <p class="note-tag">Data quality</p>
-        <h4 class="note-name">Reports that show their gaps</h4>
-        <p class="note-line">Some old data couldn&rsquo;t be recovered. I labelled the gap clearly, so nobody reads it as a real result.</p>
-      </article>
     </div>
   </section>
 
-  <!-- Contact nudge -->
-  <div class="more-samples reveal">
-    <p class="more-samples-label">&#10022; Happy to talk through any of these: <a href="mailto:peisingc@gmail.com" class="more-samples-link">peisingc@gmail.com</a></p>
-  </div>
-
 </section>
-
-<section id="about" aria-label="About Peising">
-  <div class="about-left reveal">
-    <h2 class="section-title" style="margin-bottom:1.8rem;">The Person <br>Behind the Products</h2>
-    <p class="about-text">I grew up in Penang, Malaysia&apos;s food paradise. So yes, I&apos;m spoilt with good food. My first career was in tourism: more than five years at <strong>Amazing Borneo</strong> in Sabah, moving from sales to marketing to running projects.</p>
-    <p class="about-text">In 2022 I moved into tech and crossed the causeway to Singapore. Product management used the same muscles: understanding what people need, getting different teams on the same page, and <strong>following through until it works.</strong></p>
-    <p class="about-text">I&apos;m hands-on. I like clear specs, honest updates and fewer surprises, and I&apos;d rather flag a problem early than explain it late. <strong>Kindness is free</strong>, and it makes hard projects easier.</p>
-    <p class="about-text">Outside work I&apos;m usually underwater with a camera, hunting for good food somewhere new, or halfway through a crochet project. <strong>Diving is life.</strong></p>
-    <a href="#work" class="btn-primary" style="margin-top:1.5rem;display:inline-flex;">See Full Experience</a>
-  </div>
-  <div class="about-right reveal d1">
-    <div class="stats-grid">
-      <div class="stat"><div class="stat-number" id="tenureYears">4+</div><div class="stat-label">Years in product</div></div>
-      <div class="stat"><div class="stat-number">0&rarr;1</div><div class="stat-label">Loyalty platform built</div></div>
-      <div class="stat"><div class="stat-number">10</div><div class="stat-label">Years of work, tourism to tech</div></div>
-      <div class="stat"><div class="stat-number"><svg viewBox="0 0 48 34" width="48" height="34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h26a4 4 0 0 1 4 4v7a6 6 0 0 1-6 6h-3.500l-4-5h-7l-4 5H8a6 6 0 0 1-6-6v-7a4 4 0 0 1 4-4z"/><path d="M36 15h6V3"/></svg></div><div class="stat-label">Diver. Always.</div></div>
-    </div>
-  </div>
-</section>
-
-
-<section id="work" aria-label="Work experience">
-
-  <!-- ── CAREER TIMELINE ── -->
-  <section class="career reveal" aria-label="Career timeline">
-    <p class="section-label">&#10022; Career Timeline</p>
-    <ol class="career-line">
-      <li><span class="career-year">2016</span><span class="career-role">Sales Coordinator</span><span class="career-co">Amazing Borneo</span><span class="career-loc">Sabah, Malaysia</span></li>
-      <li><span class="career-year">2019</span><span class="career-role">Project Manager</span><span class="career-co">Amazing Borneo</span><span class="career-loc">Sabah, Malaysia</span></li>
-      <li><span class="career-year">Feb 2022</span><span class="career-role">Digital Marketing Project Manager</span><span class="career-co">Process Greenery</span><span class="career-loc">Malaysia (remote)</span></li>
-      <li><span class="career-year">Sept 2022 &ndash; now</span><span class="career-role">Product Manager</span><span class="career-co">SaaS company</span><span class="career-loc">Singapore</span>
-        <ul class="career-work" aria-label="What I worked on in this role">
-          <li><b>2023</b>Self-service kiosk</li>
-          <li><b>2024</b>Loyalty &amp; QR ordering</li>
-          <li><b>2025</b>Mobile app &amp; <span style="white-space:nowrap">e-commerce</span></li>
-          <li><b>2026</b>Platform &amp; loyalty</li>
-        </ul>
-      </li>
-    </ol>
-  </section>
-
-  <!-- ── SERVICE BUCKETS ── -->
-  <div class="prod-section">
-    <div class="prod-header reveal">
-      <div><h2 class="section-title">What I&apos;ve Worked On</h2></div>
-      <p class="prod-sub">Open one to see more</p>
-    </div>
-
-    <div class="svc-grid">
-
-      <div class="svc-card reveal" style="--i:0">
-        <div class="svc-card-inner">
-          <div class="svc-top">
-            <button type="button" class="prod-expand-hint" aria-expanded="false" aria-controls="svc-detail-1" aria-label="More about Digital Platforms &amp; Operations">+</button>
-          </div>
-          <h3 class="svc-name">Digital Platforms<br>&amp; Operations</h3>
-          <p class="svc-line">The systems restaurants and retailers run on every day: at the counter, at the table, at a kiosk and online.</p>
-          <div class="svc-products">
-            <span>POS</span>
-            <span>QR Ordering</span>
-            <span>Self-service Kiosk</span>
-            <span>E-commerce</span>
-            <span>Operational Tools</span>
-          </div>
-        </div>
-        <div class="svc-detail" id="svc-detail-1">
-          <div class="svc-detail-inner">
-            <div class="svc-product-item">
-              <div class="svc-product-name">What I worked on</div>
-              <p>Ordering and checkout that has to behave the same way across every channel, for outlets in more than one country.</p>
-            </div>
-            <div class="svc-product-item">
-              <div class="svc-product-name">My role</div>
-              <p>Requirements and specs, working through them with developers and QA, then UAT and rollout.</p>
-            </div>
-            <div class="svc-product-item">
-              <div class="svc-product-name">My contribution</div>
-              <p>Took over several products mid-build (some with no documentation) and saw them through to launch, including a self-service kiosk rolled out in Singapore and Malaysia.</p>
-            </div>
-            <div class="svc-product-item">
-              <div class="svc-product-name">What I learned</div>
-              <p>The hardest part is rarely the feature. It&apos;s getting every channel to agree on the same rules.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="svc-card reveal" style="--i:1">
-        <div class="svc-card-inner">
-          <div class="svc-top">
-            <button type="button" class="prod-expand-hint" aria-expanded="false" aria-controls="svc-detail-2" aria-label="More about Customer Experience &amp; Engagement">+</button>
-          </div>
-          <h3 class="svc-name">Customer Experience<br>&amp; Engagement</h3>
-          <p class="svc-line">Helping merchants own their customer relationships: memberships, rewards and the apps customers use every day.</p>
-          <div class="svc-products">
-            <span>Loyalty</span>
-            <span>CRM</span>
-            <span>Membership</span>
-            <span>Customer-facing Apps</span>
-          </div>
-        </div>
-        <div class="svc-detail" id="svc-detail-2">
-          <div class="svc-detail-inner">
-            <div class="svc-product-item">
-              <div class="svc-product-name">What I worked on</div>
-              <p>Loyalty, memberships and promotions, and the customer-facing apps people use them in.</p>
-            </div>
-            <div class="svc-product-item">
-              <div class="svc-product-name">My role</div>
-              <p>Sole PM on a loyalty platform from first spec to launch; product owner for a client&apos;s consumer app.</p>
-            </div>
-            <div class="svc-product-item">
-              <div class="svc-product-name">My contribution</div>
-              <p>Built the loyalty platform from zero and kept improving it with live merchant feedback. Also saw a large client data migration through, from first import to final edge case.</p>
-            </div>
-            <div class="svc-product-item">
-              <div class="svc-product-name">What I learned</div>
-              <p>A migration is never just data. It&apos;s trust, and you earn it back through consistency.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="svc-card reveal" style="--i:2">
-        <div class="svc-card-inner">
-          <div class="svc-top">
-            <button type="button" class="prod-expand-hint" aria-expanded="false" aria-controls="svc-detail-3" aria-label="More about Integrations &amp; Payments">+</button>
-          </div>
-          <h3 class="svc-name">Integrations<br>&amp; Payments</h3>
-          <p class="svc-line">Connecting third-party services without one-off builds, and keeping payments predictable across channels.</p>
-          <div class="svc-products">
-            <span>Third-party Integrations</span>
-            <span>Cross-platform Coordination</span>
-            <span>Payment Workflows</span>
-          </div>
-        </div>
-        <div class="svc-detail" id="svc-detail-3">
-          <div class="svc-detail-inner">
-            <div class="svc-product-item">
-              <div class="svc-product-name">What I worked on</div>
-              <p>Payment experiences across ordering channels, e-wallet and payment-provider integrations, and partner integrations.</p>
-            </div>
-            <div class="svc-product-item">
-              <div class="svc-product-name">My role</div>
-              <p>Contributor on the core payments product: requirements, prioritisation of new features, and integration testing.</p>
-            </div>
-            <div class="svc-product-item">
-              <div class="svc-product-name">My contribution</div>
-              <p>Built enough payments knowledge to prioritise features and test how payments connect to everything else.</p>
-            </div>
-            <div class="svc-product-item">
-              <div class="svc-product-name">What I learned</div>
-              <p>Payments touch every product, so a small change needs wide testing.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- ── BEFORE TECH / EDUCATION ── -->
-  <div class="prev-section reveal">
-    <div class="prev-grid">
-
-      <div class="prev-card">
-        <h3 class="prev-title">Amazing Borneo</h3>
-        <p class="prev-period">Sabah, Malaysia &nbsp;&middot;&nbsp; 2016&ndash;2022</p>
-        <p class="prev-desc">More than five years at one company, with more responsibility each time, from sales to marketing to managing projects end to end. I worked with guides, clients, corporate partners and senior management, often across cultures and rarely with a playbook. Understanding customers, communicating with stakeholders and keeping things moving: that started here.</p>
-        <div class="prev-roles">
-          <span>Sales</span>
-          <span>Marketing</span>
-          <span>Project Management</span>
-        </div>
-      </div>
-
-      <div class="prev-card">
-        <h3 class="prev-title">BSc (Hons.) Biochemistry</h3>
-        <p class="prev-period">Universiti Tunku Abdul Rahman (UTAR) &nbsp;&middot;&nbsp; 2009&ndash;2013</p>
-        <p class="prev-desc">Biochemistry taught me to break a complex system into parts and test them one at a time. I still ask &ldquo;how does this actually work?&rdquo; about most things.</p>
-        <div class="prev-roles">
-          <span>UTAR</span>
-          <span>Biochemistry</span>
-          <span>Analytical Thinking</span>
-        </div>
-
-        <div class="cert-block">
-          <p class="section-label">&#10022; Certifications</p>
-          <a class="cert-item" href="https://www.coursera.org/account/accomplishments/specialization/ZOWX5Y8D2B4G" target="_blank" rel="noopener">
-            <div class="cert-name">IBM AI Product Manager Professional Certificate</div>
-            <div class="cert-meta">IBM &nbsp;&middot;&nbsp; Oct 2026 &nbsp;<span class="cert-new">&#10022; New</span></div>
-          </a>
-          <a class="cert-item" href="https://www.coursera.org/account/accomplishments/records/EO1VAOSTDYD7" target="_blank" rel="noopener">
-            <div class="cert-name">Product Management: An Introduction</div>
-            <div class="cert-meta">IBM &nbsp;&middot;&nbsp; Jun 2026</div>
-          </a>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-</section>
-
 
 <section id="skills" aria-label="Skills">
   <div class="skills-header reveal">
     <div><h2 class="section-title">What I Bring</h2></div>
-    <span class="skills-count">Grouped by how I use them</span>
+    <p class="section-lead">The skills and tools behind that work.</p>
   </div>
   <div class="skills-groups reveal d1">
     <div class="skills-group">
@@ -1690,12 +1408,32 @@
       <p>I also use it for research, requirements and prototypes.</p>
     </div>
   </section>
+  <section class="prev-section reveal" aria-label="Education and certifications">
+    <div class="prev-grid">
+      <div class="prev-card">
+        <h3 class="prev-title">BSc (Hons.) Biochemistry</h3>
+        <p class="prev-period">Universiti Tunku Abdul Rahman (UTAR) &nbsp;&middot;&nbsp; 2009&ndash;2013</p>
+        <p class="prev-desc">It taught me to break a complex system into parts and test them one at a time. I still ask &ldquo;how does this actually work?&rdquo; about most things.</p>
+      </div>
+      <div class="prev-card">
+        <p class="section-label">&#10022; Certifications</p>
+        <a class="cert-item" href="https://www.coursera.org/account/accomplishments/specialization/ZOWX5Y8D2B4G" target="_blank" rel="noopener">
+            <div class="cert-name">IBM AI Product Manager Professional Certificate</div>
+            <div class="cert-meta">IBM &nbsp;&middot;&nbsp; Oct 2026 &nbsp;<span class="cert-new">&#10022; New</span></div>
+          </a>
+        <a class="cert-item" href="https://www.coursera.org/account/accomplishments/records/EO1VAOSTDYD7" target="_blank" rel="noopener">
+            <div class="cert-name">Product Management: An Introduction</div>
+            <div class="cert-meta">IBM &nbsp;&middot;&nbsp; Jun 2026</div>
+          </a>
+      </div>
+    </div>
+  </section>
 </section>
 
 <section id="contact" aria-label="Contact">
   <div class="reveal">
     <h2 class="contact-big">Let&apos;s <em>Talk.</em></h2>
-    <p class="contact-sub">Always happy to talk about product management, SaaS platforms, or a tricky problem you&apos;re working through. Email is the quickest way to reach me.</p>
+    <p class="contact-sub">Working through something similar? I&rsquo;m always happy to talk about product management, SaaS platforms or a tricky problem. Email is the quickest way to reach me.</p>
   </div>
   <div class="contact-list reveal d1">
     <a href="mailto:peisingc@gmail.com" class="contact-row">Email<span>peisingc@gmail.com</span></a>
@@ -1735,21 +1473,6 @@
   },{threshold:0.06});
   els.forEach(el=>obs.observe(el));
 
-  // Card expand — handles both prod-card and svc-card
-  function setupExpandCards(selector) {
-    document.querySelectorAll(selector).forEach(card => {
-      card.addEventListener('click', () => {
-        const isOpen = card.classList.contains('open');
-        document.querySelectorAll(selector).forEach(c => {
-          const open = c === card && !isOpen;
-          c.classList.toggle('open', open);
-          const btn = c.querySelector('button[aria-expanded]');
-          if (btn) btn.setAttribute('aria-expanded', String(open));
-        });
-      });
-    });
-  }
-  setupExpandCards('.svc-card');
 
   // Dynamic product tenure — started Sept 2022
   (function() {
@@ -1764,35 +1487,6 @@
     if (statEl) statEl.textContent = display;
     if (textEl) textEl.textContent = display;
   })();
-
-
-  // Video play button
-  const playBtn = document.getElementById('playBtn');
-  const videoThumb = document.getElementById('videoThumb');
-  const caseVideo = document.getElementById('caseVideo');
-  if (playBtn && caseVideo) {
-    playBtn.addEventListener('click', () => {
-      videoThumb.style.display = 'none';
-      playBtn.style.display = 'none';
-      caseVideo.style.display = 'block';
-      caseVideo.play();
-    });
-  }
-
-
-  // Second video play button (CRM)
-  const playBtn2 = document.getElementById('playBtn2');
-  const videoThumb2 = document.getElementById('videoThumb2');
-  const caseVideo2 = document.getElementById('caseVideo2');
-  if (playBtn2 && caseVideo2) {
-    playBtn2.addEventListener('click', () => {
-      videoThumb2.style.display = 'none';
-      playBtn2.style.display = 'none';
-      caseVideo2.style.display = 'block';
-      caseVideo2.play();
-    });
-  }
-
 </script>
 </body>
 </html>

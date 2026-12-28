@@ -1062,6 +1062,9 @@
     #skills .prev-desc { margin-bottom: 0; }
     @media (max-width: 900px) { .svc-card-inner { padding-right: min(1.5rem, 6vw); } }
     .svc-line, #skills .prev-desc { max-width: 33rem; }
+    /* four facts: always 2 + 2, or 4 in a row, never 3 + 1 */
+    #about .stats-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(8.4rem, 34%)), 1fr)); }
+    @media (min-width: 620px) and (max-width: 900px) { #about .stats-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   </style>
   <script>document.documentElement.classList.add('js');</script>
 </head>
